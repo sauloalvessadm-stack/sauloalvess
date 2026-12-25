@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Europa 2027 – Guia e Tarefas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EuroTrip 2027">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#faf6f0;--card:#ffffff;--tx:#1f1a17;--mut:#6f6259;
+  --ac:#c84b31;--ac2:#1e4d7b;--gold:#d98a2b;--olive:#2f6f4e;
+  --bd:#eadfd2;--ok:#2f6f4e;--err:#b42318;
+  --shadow:0 4px 16px rgba(82,45,28,.07);--shadow-sm:0 2px 8px rgba(82,45,28,.05);
+  color-scheme:light;box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#161311;--card:#221d1a;--tx:#f5eee6;--mut:#b0a196;
+    --ac:#e26d52;--ac2:#5b9bd5;--gold:#f0a84c;--olive:#5fbf8d;
+    --bd:#382f2a;--ok:#5fbf8d;--err:#f97066;
+    --shadow:0 6px 20px rgba(0,0,0,.35);--shadow-sm:0 2px 8px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,rgba(217,138,43,.09),transparent 45%),
+             radial-gradient(circle at top left,rgba(200,75,49,.07),transparent 40%),var(--bg);
+  color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+}
+.hero{
+  background:linear-gradient(135deg,#8f2d1e 0%,#c84b31 48%,#d98a2b 100%);
+  color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 20px;
+  box-shadow:0 6px 20px rgba(143,45,30,.24);
+  border-bottom-left-radius:20px;border-bottom-right-radius:20px;
+}
+.hero-in{max-width:740px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;flex-direction:column;gap:2px}
+h1{font-size:21px;margin:0;letter-spacing:-.02em;font-weight:800}
+.brand small{font-size:12px;opacity:.92;letter-spacing:.02em}
+.top-r{display:flex;align-items:center;gap:6px}
+.status{font-size:11px;font-weight:600;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:5px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.status.ok{background:rgba(47,111,78,.92)}
+.cfg-btn{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer}
+.sum-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12.5px;opacity:.95}
+.prog{background:rgba(255,255,255,.28);border-radius:999px;height:9px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#fff3d6,#ffd166);border-radius:999px;transition:width .3s ease}
+
+main{max-width:740px;margin:0 auto;padding:12px 12px 70px}
+.tabs{display:flex;gap:8px;background:var(--card);padding:5px;border-radius:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm);margin:4px 0 12px}
+.tabs button{flex:1;padding:10px;border:0;background:transparent;color:var(--mut);border-radius:10px;font:inherit;font-weight:700;cursor:pointer;transition:all .18s ease}
+.tabs .on{background:linear-gradient(135deg,var(--ac2),#27649e);color:#fff;box-shadow:0 3px 10px rgba(30,77,123,.28)}
+
+.fl{display:flex;gap:6px;margin:0 0 10px}
+.fl button{flex:1;padding:7px 8px;border:1px solid var(--bd);background:var(--card);color:var(--mut);border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.fl .on{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 3px 10px rgba(200,75,49,.25)}
+
+.add-btn{width:100%;padding:11px;margin:2px 0 12px;border:1.5px dashed var(--ac);background:rgba(200,75,49,.05);color:var(--ac);border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+
+h2{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ac2);margin:18px 2px 8px}
+h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+
+.task,.day{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:8px 0;padding:12px 13px;box-shadow:var(--shadow-sm)}
+.task{border-left:4px solid var(--ac)}
+.task.done{border-left-color:var(--olive);opacity:.88}
+.day{border-left:4px solid var(--ac2)}
+
+.hd{display:flex;gap:10px;align-items:flex-start}
+.hd input,.rk-chk{width:21px;height:21px;accent-color:var(--olive);flex:none;margin-top:2px;cursor:pointer}
+.tt{flex:1;display:flex;flex-direction:column;gap:3px;cursor:pointer;min-width:0}
+.tt b{font-size:15px;font-weight:700}
+.tt small{color:var(--mut);font-size:12.5px}
+.tt small a{color:var(--ac2);font-weight:600;text-decoration:none}
+.done .tt b{text-decoration:line-through;color:var(--mut)}
+.ok{color:var(--ok)!important;font-weight:600}
+.ex{border:0;background:rgba(111,98,89,.1);color:var(--mut);width:28px;height:28px;border-radius:8px;font-size:13px;cursor:pointer;flex:none}
+.det{margin-top:11px;display:grid;gap:9px;border-top:1px dashed var(--bd);padding-top:11px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}
+input[type=text],input[type=date],input[type=time],input[type=url],input[type=password],select,textarea{
+  font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);width:100%;
+}
+textarea{resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);border-color:var(--ac)}
+
+.up-auto{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 12px;border-radius:10px;border:1.5px dashed var(--ac2);
+  background:rgba(30,77,123,.06);color:var(--ac2);font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;
+}
+.up-auto.busy{opacity:.65;pointer-events:none}
+
+.row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:2px}
+.btn-sm{padding:7px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-del{color:var(--err);border-color:rgba(180,35,24,.35);background:rgba(180,35,24,.04)}
+.btn-pri{background:linear-gradient(135deg,var(--ac),var(--gold));color:#fff;border:0}
+
+.links-box{display:grid;gap:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(30,77,123,.09);border:1px solid rgba(30,77,123,.22);border-radius:999px;padding:5px 11px;font-size:12.5px}
+.chip a{color:var(--ac2);font-weight:700;text-decoration:none;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer;padding:0;line-height:1}
+.link-add-row{display:grid;grid-template-columns:1fr 1.3fr auto;gap:6px;align-items:center}
+@media(max-width:480px){.link-add-row{grid-template-columns:1fr 1fr}.link-add-row button{grid-column:1/-1}}
+
+.day-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.day h3{margin:0;font-size:15.5px;font-weight:800;color:var(--ac2)}
+.rk-card{border-bottom:1px dashed var(--bd);padding:6px 0}
+.rk-card:last-of-type{border-bottom:0}
+.rk-top{display:flex;gap:8px;align-items:flex-start}
+.rk-text{flex:1;font-size:14.5px;cursor:pointer;line-height:1.4;padding-top:1px}
+.rk-text.d{text-decoration:line-through;color:var(--mut)}
+.rk-badges{display:flex;gap:6px;margin-top:3px;flex-wrap:wrap}
+.rk-badge{font-size:11px;font-weight:600;color:var(--ac2);background:rgba(30,77,123,.08);padding:2px 7px;border-radius:999px}
+.rk-badge.tip{color:var(--ac);background:rgba(200,75,49,.09)}
+.rk-det{margin:8px 0 6px 29px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);display:grid;gap:8px}
+.rk-tip-box{font-size:13px;line-height:1.45;color:var(--tx);background:rgba(217,138,43,.09);border-left:3px solid var(--gold);padding:8px 10px;border-radius:8px;white-space:pre-line}
+.rk-add{display:flex;gap:6px;margin-top:10px}
+.rk-add input{flex:1;padding:7px 10px;font-size:13.5px}
+
+#msg{color:var(--ac);font-weight:700;text-align:center;font-size:12.5px;min-height:18px;margin:2px 0 4px}
+.modal-bg{position:fixed;inset:0;background:rgba(22,16,12,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;width:100%;max-width:440px;display:grid;gap:11px;box-shadow:var(--shadow)}
+.modal h3{margin:0;font-size:17px;color:var(--ac)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="top">
+      <div class="brand">
+        <h1>✈️ Europa 2027</h1>
+        <small>Roma · Florença · Milão · Barcelona · Madrid</small>
+      </div>
+      <div class="top-r">
+        <button type="button" class="cfg-btn" id="btnCfg" title="Configurar leitura automática com IA">⚙️ IA</button>
+        <span class="status" id="st">Conectando…</span>
+      </div>
+    </div>
+    <div class="sum-row">
+      <span id="sum">Carregando…</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="prog"><i id="pb" style="width:0"></i></div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button type="button" data-a="tab" data-v="t">✓ Tarefas</button>
+    <button type="button" data-a="tab" data-v="r">🗺️ Roteiro & Guia</button>
+  </div>
+  <div class="fl" id="fl">
+    <button type="button" data-a="flt" data-v="p">Pendentes</button>
+    <button type="button" data-a="flt" data-v="f">Feitas</button>
+    <button type="button" data-a="flt" data-v="t">Todas</button>
+  </div>
+  <button type="button" class="add-btn" id="btnNewTask">＋ Nova tarefa</button>
+  <div id="msg"></div>
+  <div id="v"></div>
+</main>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="mTitle">Nova tarefa</h3>
+    <label>Categoria
+      <select id="mCat">
+        <option>Jogo</option><option>Voos e trens</option><option>Hospedagem</option>
+        <option>Ingressos e tours</option><option>Documentos e extras</option>
+        <option>Bagagem e preparação</option><option>Offline e segurança</option><option>Outras</option>
+      </select>
+    </label>
+    <label>Título<input type="text" id="mText" placeholder="Ex.: Reservar restaurante em Trastevere"></label>
+    <label>Detalhes / data prevista<input type="text" id="mWhen" placeholder="Ex.: 27/01 · 20h00"></label>
+    <label>Site / link (opcional)<input type="text" id="mUrl" placeholder="Ex.: booking.com"></label>
+    <div class="row-actions">
+      <button type="button" class="btn-sm" id="mCancel">Cancelar</button>
+      <button type="button" class="btn-sm btn-pri" id="mSave">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="cfgModal">
+  <div class="modal">
+    <h3>⚙️ Leitura automática de vouchers (IA)</h3>
+    <p style="margin:0;font-size:13px;color:var(--mut)">Cole sua chave gratuita do Google AI Studio (aistudio.google.com/apikey). Ela fica salva apenas neste celular.</p>
+    <label>Gemini API Key<input type="password" id="cfgKey" placeholder="AIza..."></label>
+    <div class="row-actions">
+      <button type="button" class="btn-sm" id="cfgCancel">Fechar</button>
+      <button type="button" class="btn-sm btn-pri" id="cfgSave">Salvar chave</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAFezj8wxtd16RPbD3cp0zODQ3p8gpE8VQ",
+  authDomain: "europa-2027-31e2f.firebaseapp.com",
+  projectId: "europa-2027-31e2f",
+  storageBucket: "europa-2027-31e2f.firebasestorage.app",
+  messagingSenderId: "67539549852",
+  appId: "1:67539549852:web:a18f5c3945eaae16a83759",
+  measurementId: "G-23EJW1J3WV"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const tripRef = doc(db, "viagens", "europa2027_v2");
+
+const DEFAULT_TIPS = {
+  "d0_0": "✈️ Conexão Madrid (MAD) → Roma (FCO):\n• Siga as placas 'Conexiones / Connections'.\n• Se chegar no T4S, pegue o trem subterrâneo gratuito até o T4 (~4 min).\n• Tenha em mãos passaporte e bilhete do voo de Roma para a imigração Schengen.",
+  "d0_1": "🚆 Chegada em Roma (FCO) → Centro:\n• Siga as placas 'Stazione / Trains' no Terminal 1/3.\n• Rápido: Leonardo Express (direto até Roma Termini, ~32 min).\n• Econômico: trem regional FL1 (desce em Trastevere ou Ostiense).\n• Pagamento: cartão por aproximação (Wise) passa nas catracas Tap&Go.",
+  "d1_2": "🏛️ Coliseu, Fórum e Palatino:\n• Leve passaporte original (ingresso nominal). Chegue 20 min antes.",
+  "d2_0": "⛪ Vaticano e Capela Sistina:\n• Ombros e joelhos cobertos. Entre apenas pelo horário do QR Code.",
+  "d4_0": "🚄 Trem Roma Termini → Florença (SMN):\n• Veja o 'Binario' (plataforma) no painel 'Partenze' 15 min antes.\n• QR Code direto no app Trenitalia/Italo — não precisa imprimir."
+};
+
+const SEED_TASKS = [
+  {id:"t1",c:"Jogo",t:"Confirmar o horário de Milan x Juventus",w:"31/01 · 2 noites em Milão",u:"acmilan.com"},
+  {id:"t2",c:"Jogo",t:"Comprar 2 ingressos do San Siro",w:"31/01 · meta de R$ 700 por pessoa",u:"acmilan.com"},
+  {id:"t3",c:"Voos e trens",t:"Voos internacionais",w:"Ida 23/01 às 18h20 · volta 08/02 às 12h00",u:""},
+  {id:"t4",c:"Voos e trens",t:"Transporte até o aeroporto (23/01) e volta (08/02)",w:"Chegar 15h00–15h20 na ida",u:""},
+  {id:"t5",c:"Voos e trens",t:"Voo Madrid → Roma",w:"24/01 · previsto: Iberia IB0649, 11h30 (T4) → 13h55 (FCO T1)",u:""},
+  {id:"t6",c:"Voos e trens",t:"Voo Milão → Barcelona",w:"01/02 de manhã",u:""},
+  {id:"t7",c:"Voos e trens",t:"Trem Roma → Florença",w:"28/01 · ~09h30",u:"trenitalia.com"},
+  {id:"t8",c:"Voos e trens",t:"Trem Florença → Milão",w:"30/01 · ~09h30",u:"italotreno.it"},
+  {id:"t9",c:"Voos e trens",t:"Trem Florença ⇄ Siena (ou Lucca)",w:"29/01 · bate-volta",u:"trenitalia.com"},
+  {id:"t10",c:"Voos e trens",t:"Trem Barcelona → Madrid",w:"04/02 · ~10h00",u:"renfe.com"},
+  {id:"t11",c:"Voos e trens",t:"Trem Madrid ⇄ Toledo",w:"06/02 · ida ~08h45",u:"renfe.com"},
+  {id:"t12",c:"Hospedagem",t:"Hotel em Roma",w:"24–28/01 · 4 noites",u:"booking.com"},
+  {id:"t13",c:"Hospedagem",t:"Hotel em Florença",w:"28–30/01 · 2 noites",u:"booking.com"},
+  {id:"t14",c:"Hospedagem",t:"Hotel em Milão",w:"30/01–01/02 · 2 noites",u:"booking.com"},
+  {id:"t15",c:"Hospedagem",t:"Hotel em Barcelona",w:"01–04/02 · 3 noites",u:"booking.com"},
+  {id:"t16",c:"Hospedagem",t:"Hotel em Madrid",w:"04–08/02 · 4 noites",u:"booking.com"},
+  {id:"t17",c:"Ingressos e tours",t:"Coliseu, Fórum e Palatino",w:"25/01 · 09h45",u:"ticketing.colosseo.it"},
+  {id:"t18",c:"Ingressos e tours",t:"Basílica de San Clemente",w:"25/01 · 14h00",u:"basilicasanclemente.com"},
+  {id:"t19",c:"Ingressos e tours",t:"Museus do Vaticano e Capela Sistina",w:"26/01 · 08h30",u:"tickets.museivaticani.va"},
+  {id:"t20",c:"Ingressos e tours",t:"Galleria Borghese",w:"27/01 · 11h00",u:"galleriaborghese.beniculturali.it"},
+  {id:"t21",c:"Ingressos e tours",t:"Galleria dell’Accademia (David)",w:"29/01 · 16h30",u:"b-ticket.com"},
+  {id:"t22",c:"Ingressos e tours",t:"Duomo de Milão e terraços",w:"30/01 · 14h00",u:"duomomilano.it"},
+  {id:"t23",c:"Ingressos e tours",t:"Park Güell",w:"01/02 · 15h00",u:"parkguell.barcelona"},
+  {id:"t24",c:"Ingressos e tours",t:"Tour do Spotify Camp Nou",w:"02/02 · 12h30",u:"fcbarcelona.com"},
+  {id:"t25",c:"Ingressos e tours",t:"Sagrada Família",w:"03/02 · 09h30",u:"sagradafamilia.org"},
+  {id:"t26",c:"Ingressos e tours",t:"Museu do Prado",w:"05/02 · 10h30",u:"museodelprado.es"},
+  {id:"t27",c:"Ingressos e tours",t:"Palácio Real",w:"05/02 · 14h30",u:"patrimonionacional.es"},
+  {id:"t28",c:"Ingressos e tours",t:"Toledo: Catedral Primada e Alcázar",w:"06/02 · 10h00–15h30",u:""},
+  {id:"t29",c:"Ingressos e tours",t:"Tour do Santiago Bernabéu",w:"07/02 · 15h30",u:"realmadrid.com"}
+];
+
+const SEED_DAYS = [
+  {id:"d0",d:"24/01 dom",s:"Madrid → Roma",items:["06h05 Chegada em Madrid; voo para Roma depois das 11h","15h00 Check-in + volta leve: Trevi, Pantheon e Piazza Navona"]},
+  {id:"d1",d:"25/01 seg",s:"Roma antiga + Eixo Sul",items:["🏃 07h30 Corrida 10 km: Via Appia Antica","08h45 Banho e troca de roupa","09h45 Coliseu, Fórum e Palatino","14h00 Basílica de San Clemente","15h30 Campidoglio e Piazza Venezia","17h00 Aventino: Giardino degli Aranci + fechadura","20h00 Jantar romano em Testaccio"]},
+  {id:"d2",d:"26/01 ter",s:"Vaticano",items:["08h30 Museus do Vaticano e Capela Sistina","14h00 Basílica de São Pedro","16h30 Castel Sant’Angelo"]},
+  {id:"d3",d:"27/01 qua",s:"Roma clássica + Coppedè",items:["🏃 07h30 Corrida 10 km: Villa Borghese","08h45 Banho e troca de roupa","11h00 Galleria Borghese","13h15 Quartiere Coppedè","15h00 Piazza di Spagna e Campo de’ Fiori","19h30 Trastevere (jantar)"]},
+  {id:"d4",d:"28/01 qui",s:"Roma → Florença + Oltrarno",items:["09h30 Trem Termini → Firenze S. M. Novella","13h30 Duomo, Signoria e Ponte Vecchio","15h00 Oltrarno: ateliês","16h15 Piazzale Michelangelo","19h30 Santo Spirito / San Frediano"]},
+  {id:"d5",d:"29/01 sex",s:"Florença + Siena / Lucca",items:["🏃 07h15 Corrida 8–10 km: Arno e Cascine","09h30 Bate-volta Siena (ou Lucca)","16h30 Galleria dell’Accademia (David)","19h30 Bistecca alla fiorentina"]},
+  {id:"d6",d:"30/01 sáb",s:"Florença → Milão",items:["09h30 Trem para Milano Centrale","14h00 Duomo e Galleria Vittorio Emanuele II","16h00 Castelo Sforzesco e Parco Sempione","19h00 Navigli"]},
+  {id:"d7",d:"31/01 dom",s:"Milão: Lincoln + Jogo",items:["🏃 08h00 Corrida 8–10 km: Naviglio Martesana","11h00 Via Abramo Lincoln","Tarde/Noite: Milan x Juventus no San Siro"]},
+  {id:"d8",d:"01/02 seg",s:"Milão → Barcelona",items:["Manhã: Voo Milão → Barcelona + check-in","15h00 Park Güell","17h00 Turó de la Rovira","19h00 Gràcia"]},
+  {id:"d9",d:"02/02 ter",s:"Barcelona: Orla + Camp Nou",items:["🏃 08h00 Corrida 10 km: Barceloneta","12h30 Tour do Spotify Camp Nou","16h00 Mercat de Sant Antoni","19h30 Tapas em Poble-sec"]},
+  {id:"d10",d:"03/02 qua",s:"Barcelona: Sagrada + Bairros",items:["09h30 Sagrada Família","14h30 El Born, La Ribera e Bairro Gótico"]},
+  {id:"d11",d:"04/02 qui",s:"Barcelona → Madrid",items:["10h00 Trem Sants → Atocha","15h00 Gran Vía, Sol e Plaza Mayor","19h30 Chamberí"]},
+  {id:"d12",d:"05/02 sex",s:"Madrid: Retiro + Prado",items:["🏃 08h00 Corrida 10 km: Parque del Retiro","10h30 Museu do Prado","15h00 Palácio Real e Templo de Debod","19h30 Tapas em La Latina"]},
+  {id:"d13",d:"06/02 sáb",s:"Toledo + Lavapiés",items:["08h45 Trem Atocha → Toledo","10h00 Catedral e Alcázar","18h30 Trem de volta"]},
+  {id:"d14",d:"07/02 dom",s:"Madrid Local + Bernabéu",items:["09h30 El Rastro","15h30 Tour do Santiago Bernabéu","19h30 Jantar de despedida"]},
+  {id:"d15",d:"08/02 seg",s:"Volta ao Brasil",items:["08h30 Saída para o aeroporto; voo 12h00"]}
+];
+
+let state = { tasksList: SEED_TASKS, days: SEED_DAYS, taskData: {}, checks: {}, dayMeta: {} };
+let tab = "t", flt = "p", openT = new Set(), openR = new Set(), mt = 0, editingId = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = u => /^[\w.-]+(\/[\S]*)?$/.test(u||"") ? '<a href="https://'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>' : esc(u||"");
+const fd = d => d ? d.slice(8,10)+"/"+d.slice(5,7) : "";
+const say = t => { $("#msg").textContent = t; clearTimeout(mt); if(t) mt = setTimeout(()=> $("#msg").textContent="", 4500); };
+
+async function saveState(patch){
+  try{ await setDoc(tripRef, patch, { merge: true }); say("Sincronizado ✔"); }
+  catch(e){ say("Erro ao salvar no Firebase."); console.error(e); }
+}
+
+// Leitura automática de PDF/Foto com Gemini
+async function readVoucherWithAI(file, scope, id){
+  const key = localStorage.getItem("gemini_api_key") || "";
+  if(!key){
+    $("#cfgModal").classList.add("open");
+    return say("Cole sua chave gratuita do Gemini em ⚙️ IA para ativar a leitura automática.");
+  }
+  say("✨ Lendo voucher automaticamente com IA…");
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try{
+      const base64 = reader.result.split(",")[1];
+      const mime = file.type || "application/pdf";
+      const prompt = `Você é um assistente de viagem na Europa (Roma, Florença, Milão, Barcelona, Madrid).
+Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (sem markdown), com estas chaves:
+{
+  "date": "YYYY-MM-DD ou vazio",
+  "time": "HH:MM ou vazio",
+  "gate": "Terminal, portão, plataforma ou endereço curto",
+  "summary": "Resumo objetivo: companhia/hotel/local, número do voo/trem, localizador/código de reserva, check-in/out ou regras",
+  "tips": "Dicas práticas de logística: qual transporte/trem pegar ao chegar, onde descer, como pagar (cartão Wise/aproximação), caminho até o próximo ponto"
+}`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+      if(!res.ok) throw new Error("API status " + res.status);
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      const parsed = JSON.parse(raw);
+
+      const combinedNotes = [parsed.summary, parsed.tips ? "\n\n💡 Dicas:\n" + parsed.tips : ""].filter(Boolean).join("");
+      if(scope === "t"){
+        state.taskData[id] = state.taskData[id] || {};
+        const patch = {};
+        if(parsed.date) { state.taskData[id].bd = parsed.date; patch.bd = parsed.date; }
+        if(parsed.time) { state.taskData[id].bt = parsed.time; patch.bt = parsed.time; }
+        if(combinedNotes) { state.taskData[id].n = combinedNotes; patch.n = combinedNotes; }
+        await saveState({ taskData: { [id]: patch } });
+      } else {
+        state.dayMeta[id] = state.dayMeta[id] || {};
+        const patch = {};
+        if(parsed.gate) { state.dayMeta[id].gate = parsed.gate; patch.gate = parsed.gate; }
+        if(parsed.time) { state.dayMeta[id].time = parsed.time; patch.time = parsed.time; }
+        if(combinedNotes) { state.dayMeta[id].info = combinedNotes; patch.info = combinedNotes; }
+        await saveState({ dayMeta: { [id]: patch } });
+      }
+      render();
+      say("✨ Dados preenchidos automaticamente!");
+    }catch(err){
+      console.error(err);
+      say("Não consegui ler o arquivo. Confira sua chave em ⚙️ IA.");
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+onSnapshot(tripRef, (snap) => {
+  $("#st").textContent = "● Sincronizado";
+  $("#st").classList.add("ok");
+  if(snap.exists()){
+    const d = snap.data();
+    state.tasksList = Array.isArray(d.tasksList) ? d.tasksList : SEED_TASKS;
+    state.days = Array.isArray(d.days) ? d.days : SEED_DAYS;
+    state.taskData = d.taskData || {};
+    state.checks = d.checks || {};
+    state.dayMeta = d.dayMeta || {};
+  } else { saveState(state); }
+  const active = document.activeElement;
+  if(active && active.closest("#v") && /^(INPUT|TEXTAREA)$/.test(active.tagName) && active.type!=="checkbox" && active.type!=="file") return;
+  render();
+}, () => { $("#st").textContent = "Erro de conexão"; });
+
+function render(){
+  const rk = state.days.reduce((n,d)=>n+d.items.length,0);
+  const rd = Object.values(state.checks).filter(Boolean).length;
+  const dn = state.tasksList.filter(t => (state.taskData[t.id]||{}).done).length;
+  const tot = tab==="t" ? state.tasksList.length : rk;
+  const cur = tab==="t" ? dn : rd;
+  const pct = tot ? Math.round(cur/tot*100) : 0;
+  $("#sum").textContent = tab==="t" ? `${dn} de ${state.tasksList.length} tarefas feitas` : `${rd} de ${rk} itens do roteiro feitos`;
+  $("#pct").textContent = pct + "%";
+  $("#pb").style.width = pct + "%";
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v===tab));
+  document.querySelectorAll("#fl button").forEach(b => b.classList.toggle("on", b.dataset.v===flt));
+  $("#fl").style.display = tab==="t" ? "flex" : "none";
+  $("#btnNewTask").style.display = tab==="t" ? "block" : "none";
+  $("#v").innerHTML = tab==="t" ? renderTasks() : renderDays();
+}
+
+function renderLinksSection(scope, id, linksArr, legacyUrl){
+  const list = Array.isArray(linksArr) ? linksArr : [];
+  const chips = [
+    ...(legacyUrl ? [`<span class="chip"><a href="${esc(legacyUrl)}" target="_blank" rel="noopener">🔗 Voucher (Drive)</a><button type="button" data-a="del-legacy" data-id="${esc(id)}">×</button></span>`] : []),
+    ...list.map((l,i) => `<span class="chip"><a href="${esc(l.u)}" target="_blank" rel="noopener">🔗 ${esc(l.n)}</a><button type="button" data-a="del-link" data-scope="${scope}" data-id="${esc(id)}" data-li="${i}">×</button></span>`)
+  ].join("");
+  return `<div class="links-box">
+    ${chips ? `<div class="chips">${chips}</div>` : ""}
+    <div class="link-add-row">
+      <input type="text" id="ln_${scope}_${esc(id)}" placeholder="Nome (ex.: Passagem, Mapa)">
+      <input type="url" id="lu_${scope}_${esc(id)}" placeholder="Cole o link (https://...)">
+      <button type="button" class="btn-sm btn-pri" data-a="add-link" data-scope="${scope}" data-id="${esc(id)}">＋ Link</button>
+    </div>
+  </div>`;
+}
+
+function renderTaskCard(base){
+  const d = state.taskData[base.id] || {};
+  const o = openT.has(base.id);
+  const lc = (Array.isArray(d.links) ? d.links.length : 0) + (d.vu ? 1 : 0);
+  return `<div class="task${d.done?" done":""}" data-id="${esc(base.id)}">
+    <div class="hd">
+      <input type="checkbox" data-a="chk" ${d.done?"checked":""}>
+      <div class="tt" data-a="tog-t">
+        <b>${esc(base.t)}</b>
+        <small>${esc(base.w||"")}${base.u ? " · " + link(base.u) : ""}${lc ? ` · 🔗 ${lc}` : ""}</small>
+        ${(d.bd||d.bt) ? `<small class="ok">✔ ${fd(d.bd)} ${esc(d.bt||"")}</small>` : ""}
+      </div>
+      <button type="button" class="ex" data-a="tog-t">${o?"▴":"▾"}</button>
+    </div>
+    ${o ? `<div class="det">
+      <label class="up-auto">📄 Enviar voucher (PDF/foto) — lê e preenche sozinho
+        <input type="file" data-a="ai-up" data-scope="t" data-id="${esc(base.id)}" accept="application/pdf,image/*" hidden>
+      </label>
+      <div class="g">
+        <label>Data<input type="date" data-f="bd" value="${esc(d.bd||"")}"></label>
+        <label>Hora<input type="time" data-f="bt" value="${esc(d.bt||"")}"></label>
+      </div>
+      <label>Resumo, localizador e dicas<textarea rows="4" data-f="n" placeholder="Os dados do voucher e as dicas aparecem aqui automaticamente...">${esc(d.n||"")}</textarea></label>
+      <label>Links (Google Drive, vouchers, mapas)</label>
+      ${renderLinksSection("t", base.id, d.links, d.vu)}
+      <div class="row-actions">
+        <button type="button" class="btn-sm" data-a="edit-task">✏️ Editar texto</button>
+        <button type="button" class="btn-sm btn-del" data-a="del-task">🗑 Excluir</button>
+      </div>
+    </div>` : ""}
+  </div>`;
+}
+
+function renderTasks(){
+  const list = state.tasksList.filter(t => {
+    const done = !!(state.taskData[t.id]||{}).done;
+    return flt==="t" || (flt==="p") === !done || openT.has(t.id);
+  });
+  if(!list.length) return `<div style="text-align:center;padding:24px;color:var(--mut)">${flt==="p"?"Tudo feito por aqui 🎉":"Nada concluído ainda."}</div>`;
+  const g = {};
+  list.forEach(t => (g[t.c||"Outras"] = g[t.c||"Outras"] || []).push(t));
+  return Object.keys(g).map(c => `<h2>${esc(c)}</h2>` + g[c].map(renderTaskCard).join("")).join("");
+}
+
+function renderDays(){
+  return state.days.map((d,di) => `<div class="day" data-di="${di}">
+    <div class="day-hd"><h3>${esc(d.d)} · ${esc(d.s)}</h3></div>` +
+    d.items.map((x,j) => {
+      const k = d.id+"_"+j, on = !!state.checks[k], o = openR.has(k);
+      const meta = state.dayMeta[k] || {};
+      const tipText = meta.info || DEFAULT_TIPS[k] || "";
+      const lc = Array.isArray(meta.links) ? meta.links.length : 0;
+      const hasInfo = !!(meta.info || DEFAULT_TIPS[k] || meta.gate);
+      return `<div class="rk-card">
+        <div class="rk-top">
+          <input type="checkbox" class="rk-chk" data-k="${k}" ${on?"checked":""}>
+          <div class="rk-text${on?" d":""}" data-a="tog-r" data-k="${k}">
+            <div>${esc(x)}</div>
+            ${(hasInfo || lc) ? `<div class="rk-badges">
+              ${meta.gate ? `<span class="rk-badge">🚪 ${esc(meta.gate)}</span>` : ""}
+              ${(meta.info || DEFAULT_TIPS[k]) ? `<span class="rk-badge tip">💡 Guia / dicas</span>` : ""}
+              ${lc ? `<span class="rk-badge">🔗 ${lc}</span>` : ""}
+            </div>` : ""}
+          </div>
+          <button type="button" class="ex" data-a="tog-r" data-k="${k}">${o?"▴":"▾"}</button>
+        </div>
+        ${o ? `<div class="rk-det">
+          <label class="up-auto">📄 Enviar voucher (PDF/foto) — lê e preenche este passo
+            <input type="file" data-a="ai-up" data-scope="r" data-id="${esc(k)}" accept="application/pdf,image/*" hidden>
+          </label>
+          ${tipText ? `<div class="rk-tip-box">${esc(tipText)}</div>` : ""}
+          <div class="g">
+            <label>Portão / Plataforma / Endereço<input type="text" data-rkf="gate" data-k="${k}" placeholder="Ex.: T4 · Portão H12" value="${esc(meta.gate||"")}"></label>
+            <label>Horário / Reserva<input type="text" data-rkf="time" data-k="${k}" placeholder="Ex.: 11h30 · #123" value="${esc(meta.time||"")}"></label>
+          </div>
+          <label>Editar guia, onde pegar trem, onde descer<textarea rows="4" data-rkf="info" data-k="${k}" placeholder="Ex.: Como sair do aeroporto, onde pegar o trem, onde descer...">${esc(meta.info||"")}</textarea></label>
+          <label>Links (Maps, ingressos, PDF no Drive)</label>
+          ${renderLinksSection("r", k, meta.links, "")}
+          <div class="row-actions">
+            <button type="button" class="btn-sm btn-del" data-a="del-rk" data-di="${di}" data-ii="${j}">🗑 Remover item</button>
+          </div>
+        </div>` : ""}
+      </div>`;
+    }).join("") +
+    `<div class="rk-add"><input type="text" id="add_${di}" placeholder="＋ Adicionar passeio neste dia..."><button type="button" class="btn-sm btn-pri" data-a="add-rk" data-di="${di}">Add</button></div>
+  </div>`).join("");
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if(!b || b.type==="checkbox" || b.type==="file") return;
+  const a = b.dataset.a;
+  const t = e.target.closest(".task"), tid = t && t.dataset.id;
+
+  if(a==="tab"){ tab = b.dataset.v; render(); }
+  else if(a==="flt"){ flt = b.dataset.v; render(); }
+  else if(a==="tog-t" && tid){ openT.has(tid) ? openT.delete(tid) : openT.add(tid); render(); }
+  else if(a==="tog-r"){ const k = b.dataset.k; openR.has(k) ? openR.delete(k) : openR.add(k); render(); }
+  else if(a==="add-link"){
+    const sc = b.dataset.scope, id = b.dataset.id;
+    const nEl = document.getElementById(`ln_${sc}_${id}`), uEl = document.getElementById(`lu_${sc}_${id}`);
+    const n = (nEl.value||"").trim() || "Link";
+    let u = (uEl.value||"").trim();
+    if(!u) return say("Cole um link válido.");
+    if(!/^https?:\/\//i.test(u)) u = "https://" + u;
+    if(sc==="t"){
+      state.taskData[id] = state.taskData[id] || {};
+      const links = Array.isArray(state.taskData[id].links) ? [...state.taskData[id].links] : [];
+      links.push({ n, u }); state.taskData[id].links = links;
+      saveState({ taskData: { [id]: { links } } });
+    } else {
+      state.dayMeta[id] = state.dayMeta[id] || {};
+      const links = Array.isArray(state.dayMeta[id].links) ? [...state.dayMeta[id].links] : [];
+      links.push({ n, u }); state.dayMeta[id].links = links;
+      saveState({ dayMeta: { [id]: { links } } });
+    }
+    nEl.value = ""; uEl.value = ""; render();
+  } else if(a==="del-link"){
+    const sc = b.dataset.scope, id = b.dataset.id, li = +b.dataset.li;
+    if(sc==="t"){
+      const links = [...(state.taskData[id].links||[])]; links.splice(li, 1);
+      state.taskData[id].links = links; saveState({ taskData: { [id]: { links } } });
+    } else {
+      const links = [...(state.dayMeta[id].links||[])]; links.splice(li, 1);
+      state.dayMeta[id].links = links; saveState({ dayMeta: { [id]: { links } } });
+    }
+    render();
+  } else if(a==="del-legacy"){
+    const id = b.dataset.id; state.taskData[id].vu = "";
+    saveState({ taskData: { [id]: { vu: "" } } }); render();
+  } else if(a==="del-task" && tid){
+    if(confirm("Excluir esta tarefa?")){
+      state.tasksList = state.tasksList.filter(x => x.id !== tid);
+      saveState({ tasksList: state.tasksList }); render();
+    }
+  } else if(a==="edit-task" && tid){
+    const item = state.tasksList.find(x => x.id === tid);
+    if(!item) return;
+    editingId = tid; $("#mTitle").textContent = "Editar tarefa";
+    $("#mCat").value = item.c || "Outras"; $("#mText").value = item.t || "";
+    $("#mWhen").value = item.w || ""; $("#mUrl").value = item.u || "";
+    $("#modal").classList.add("open");
+  } else if(a==="add-rk"){
+    const di = +b.dataset.di, inp = $("#add_"+di), val = (inp.value||"").trim();
+    if(!val) return;
+    state.days[di].items.push(val); inp.value = "";
+    saveState({ days: state.days }); render();
+  } else if(a==="del-rk"){
+    const di = +b.dataset.di, ii = +b.dataset.ii;
+    if(confirm("Remover este item do roteiro?")){
+      state.days[di].items.splice(ii, 1); saveState({ days: state.days }); render();
+    }
+  }
+});
+
+document.addEventListener("change", e => {
+  const x = e.target;
+  if(x.dataset.a === "ai-up"){
+    const file = x.files && x.files[0];
+    if(file) readVoucherWithAI(file, x.dataset.scope, x.dataset.id);
+    x.value = "";
+    return;
+  }
+  if(x.dataset.rkf){
+    const k = x.dataset.k, f = x.dataset.rkf;
+    state.dayMeta[k] = state.dayMeta[k] || {};
+    state.dayMeta[k][f] = x.value;
+    saveState({ dayMeta: { [k]: { [f]: x.value } } });
+    return;
+  }
+  if(x.dataset.k && x.type==="checkbox"){
+    state.checks[x.dataset.k] = x.checked;
+    saveState({ checks: { [x.dataset.k]: x.checked } });
+    render(); return;
+  }
+  const t = x.closest(".task"), tid = t && t.dataset.id;
+  if(!tid) return;
+  state.taskData[tid] = state.taskData[tid] || {};
+  if(x.dataset.a==="chk"){
+    state.taskData[tid].done = x.checked;
+    if(x.checked) openT.add(tid);
+    saveState({ taskData: { [tid]: { done: x.checked } } });
+    render();
+  } else if(x.dataset.f){
+    state.taskData[tid][x.dataset.f] = x.value;
+    saveState({ taskData: { [tid]: { [x.dataset.f]: x.value } } });
+  }
+});
+
+$("#btnCfg").addEventListener("click", () => {
+  $("#cfgKey").value = localStorage.getItem("gemini_api_key") || "";
+  $("#cfgModal").classList.add("open");
+});
+$("#cfgCancel").addEventListener("click", () => $("#cfgModal").classList.remove("open"));
+$("#cfgSave").addEventListener("click", () => {
+  localStorage.setItem("gemini_api_key", $("#cfgKey").value.trim());
+  $("#cfgModal").classList.remove("open");
+  say("Chave salva neste celular ✔");
+});
+
+$("#btnNewTask").addEventListener("click", () => {
+  editingId = null; $("#mTitle").textContent = "Nova tarefa";
+  $("#mText").value = ""; $("#mWhen").value = ""; $("#mUrl").value = "";
+  $("#modal").classList.add("open");
+});
+$("#mCancel").addEventListener("click", () => $("#modal").classList.remove("open"));
+$("#mSave").addEventListener("click", () => {
+  const c = $("#mCat").value, t = $("#mText").value.trim(), w = $("#mWhen").value.trim(), u = $("#mUrl").value.trim();
+  if(!t) return alert("Digite o título da tarefa.");
+  if(editingId){
+    const idx = state.tasksList.findIndex(x => x.id === editingId);
+    if(idx > -1) state.tasksList[idx] = { id: editingId, c, t, w, u };
+  } else { state.tasksList.push({ id: "t" + Date.now(), c, t, w, u }); }
+  $("#modal").classList.remove("open");
+  saveState({ tasksList: state.tasksList }); render();
+});
+
+render();
+</script>
+</body>
+</html>
