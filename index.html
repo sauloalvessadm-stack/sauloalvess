@@ -319,7 +319,7 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
         /flash|pro/i.test(m.name) && !/tts|audio|embedding|imagen/i.test(m.name)
       );
       if(!available.length) throw new Error("Nenhum modelo disponível para essa chave.");
-      const modelName = (available.find(m => /flash/i.test(m.name)) || available[0]).name;
+      const modelName = (available.find(m => /gemini-2\.5-flash$/i.test(m.name)) || available.find(m => /gemini-2\.0-flash$/i.test(m.name)) || available.find(m => !/tts|audio|embedding|imagen/i.test(m.name)) || available[0]).name;;
 
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
         method: "POST",
