@@ -344,7 +344,7 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
       say("✨ Dados preenchidos automaticamente!");
     }catch(err){
       console.error(err);
-      say("Não consegui ler o arquivo. Confira sua chave em ⚙️ IA.");
+     say("Erro " + err.message);
     }
   };
   reader.readAsDataURL(file);
