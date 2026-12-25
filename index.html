@@ -316,7 +316,7 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
       if(!listRes.ok) throw new Error("Lista " + listRes.status + ": " + (listData?.error?.message || ""));
       const available = (listData.models || []).filter(m =>
         (m.supportedGenerationMethods || []).includes("generateContent") &&
-        /flash|pro/i.test(m.name)
+        /flash|pro/i.test(m.name) && !/tts|audio|embedding|imagen/i.test(m.name)
       );
       if(!available.length) throw new Error("Nenhum modelo disponível para essa chave.");
       const modelName = (available.find(m => /flash/i.test(m.name)) || available[0]).name;
