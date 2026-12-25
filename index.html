@@ -311,7 +311,7 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
   "summary": "Resumo objetivo: companhia/hotel/local, número do voo/trem, localizador/código de reserva, check-in/out ou regras",
   "tips": "Dicas práticas de logística: qual transporte/trem pegar ao chegar, onde descer, como pagar (cartão Wise/aproximação), caminho até o próximo ponto"
 }`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
