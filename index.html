@@ -311,7 +311,17 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
   "summary": "Resumo objetivo: companhia/hotel/local, número do voo/trem, localizador/código de reserva, check-in/out ou regras",
   "tips": "Dicas práticas de logística: qual transporte/trem pegar ao chegar, onde descer, como pagar (cartão Wise/aproximação), caminho até o próximo ponto"
 }`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+     const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+      const listData = await listRes.json();
+      if(!listRes.ok) throw new Error("Lista " + listRes.status + ": " + (listData?.error?.message || ""));
+      const available = (listData.models || []).filter(m =>
+        (m.supportedGenerationMethods || []).includes("generateContent") &&
+        /flash|pro/i.test(m.name)
+      );
+      if(!available.length) throw new Error("Nenhum modelo disponível para essa chave.");
+      const modelName = (available.find(m => /flash/i.test(m.name)) || available[0]).name;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -319,7 +329,10 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
           generationConfig: { responseMimeType: "application/json" }
         })
       });
-      if(!res.ok) throw new Error("API status " + res.status);
+      if(!res.ok){
+        const errBody = await res.json().catch(()=>({}));
+        throw new Error(res.status + " (" + modelName + "): " + (errBody?.error?.message || ""));
+      }
       const data = await res.json();
       const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
       const parsed = JSON.parse(raw);
