@@ -97,11 +97,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
   background:rgba(30,77,123,.06);color:var(--ac2);font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;
 }
 
-.row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:2px;flex-wrap:wrap}
-.btn-sm{padding:7px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.row-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:2px;flex-wrap:wrap}
+.btn-sm{padding:6px 11px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .btn-del{color:var(--err);border-color:rgba(180,35,24,.35);background:rgba(180,35,24,.04)}
 .btn-pri{background:linear-gradient(135deg,var(--ac),var(--gold));color:#fff;border:0}
 .btn-map{background:rgba(47,111,78,.1);color:var(--olive);border-color:rgba(47,111,78,.3);font-weight:700}
+.btn-map-alt{background:rgba(30,77,123,.08);color:var(--ac2);border-color:rgba(30,77,123,.25);font-weight:700}
 
 .links-box{display:grid;gap:7px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -125,6 +126,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 .rk-tip-box{font-size:13px;line-height:1.45;color:var(--tx);background:rgba(217,138,43,.09);border-left:3px solid var(--gold);padding:8px 10px;border-radius:8px;white-space:pre-line}
 .rk-add{display:flex;gap:6px;margin-top:10px}
 .rk-add input{flex:1;padding:7px 10px;font-size:13.5px}
+.rk-tools{display:flex;gap:5px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rk-order{display:flex;gap:4px}
 
 .map-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
@@ -145,6 +148,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 .hotels-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 13px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
 .hotels-box summary{font-weight:800;font-size:13.5px;color:var(--ac2);cursor:pointer;list-style:none}
 .hotels-box .g{margin-top:8px}
+.rk-top-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
 
 #msg{color:var(--ac);font-weight:700;text-align:center;font-size:12.5px;min-height:18px;margin:2px 0 4px}
 .modal-bg{position:fixed;inset:0;background:rgba(22,16,12,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -210,6 +214,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
   </div>
 </div>
 
+<div class="modal-bg" id="rkModal">
+  <div class="modal">
+    <h3>✏️ Editar item do roteiro</h3>
+    <label>Texto da atividade / deslocamento<input type="text" id="rkEditText" placeholder="Ex.: 15h00 Check-in no hotel"></label>
+    <div class="row-actions">
+      <button type="button" class="btn-sm" id="rkCancel">Cancelar</button>
+      <button type="button" class="btn-sm btn-pri" id="rkSave">Salvar</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-bg" id="cfgModal">
   <div class="modal">
     <h3>⚙️ Leitura automática (IA)</h3>
@@ -242,67 +257,10 @@ const tripRef = doc(db, "viagens", "europa2027_v2");
 
 const DEFAULT_TIPS = {
   "d0_0": "✈️ Conexão Madrid (MAD) → Roma (FCO):\n• Siga as placas 'Conexiones / Connections'.\n• Se chegar no T4S, pegue o trem subterrâneo gratuito até o T4 (~4 min).\n• Tenha em mãos passaporte e bilhete do voo de Roma para a imigração Schengen.",
-  "d0_1": "🚆 Chegada em Roma (FCO) → Centro:\n• Siga as placas 'Stazione / Trains' no Terminal 1/3.\n• Rápido: Leonardo Express (direto até Roma Termini, ~32 min).\n• Econômico: trem regional FL1 (desce em Trastevere ou Ostiense).\n• Pagamento: cartão por aproximação (Wise) passa nas catracas Tap&Go.",
+  "d0_1": "🚆 Aeroporto Roma (FCO) → Hotel / Centro:\n• Siga as placas 'Stazione / Trains' no Terminal 1/3.\n• Rápido: Leonardo Express (direto até Roma Termini, ~32 min).\n• Econômico: trem regional FL1 (Trastevere/Ostiense).\n• Pagamento: cartão por aproximação (Wise) passa nas catracas Tap&Go.",
   "d1_2": "🏛️ Coliseu, Fórum e Palatino:\n• Leve passaporte original (ingresso nominal). Chegue 20 min antes.",
   "d2_0": "⛪ Vaticano e Capela Sistina:\n• Ombros e joelhos cobertos. Entre apenas pelo horário do QR Code.",
   "d4_0": "🚄 Trem Roma Termini → Florença (SMN):\n• Veja o 'Binario' (plataforma) no painel 'Partenze' 15 min antes.\n• QR Code direto no app Trenitalia/Italo — não precisa imprimir."
-};
-
-const DEST_MAP = {
-  "d0_0": "Aeroporto de Roma Fiumicino (FCO)",
-  "d0_1": "Fontana di Trevi, Roma",
-  "d1_0": "Via Appia Antica, Roma",
-  "d1_2": "Coliseu, Roma",
-  "d1_3": "Basilica di San Clemente, Roma",
-  "d1_4": "Piazza del Campidoglio, Roma",
-  "d1_5": "Giardino degli Aranci, Roma",
-  "d1_6": "Testaccio, Roma",
-  "d2_0": "Museus do Vaticano, Roma",
-  "d2_1": "Basilica di San Pietro, Vaticano",
-  "d2_2": "Castel Sant'Angelo, Roma",
-  "d3_0": "Villa Borghese, Roma",
-  "d3_2": "Galleria Borghese, Roma",
-  "d3_3": "Quartiere Coppedè, Roma",
-  "d3_4": "Piazza di Spagna, Roma",
-  "d3_5": "Trastevere, Roma",
-  "d4_0": "Stazione di Firenze Santa Maria Novella, Florença",
-  "d4_1": "Duomo di Firenze, Florença",
-  "d4_2": "Oltrarno, Florença",
-  "d4_3": "Piazzale Michelangelo, Florença",
-  "d4_4": "Piazza Santo Spirito, Florença",
-  "d5_0": "Parco delle Cascine, Florença",
-  "d5_1": "Piazza del Campo, Siena",
-  "d5_2": "Galleria dell'Accademia, Florença",
-  "d6_0": "Milano Centrale, Milão",
-  "d6_1": "Duomo di Milano, Milão",
-  "d6_2": "Castello Sforzesco, Milão",
-  "d6_3": "Navigli, Milão",
-  "d7_0": "Naviglio Martesana, Milão",
-  "d7_1": "Via Abramo Lincoln, Milão",
-  "d7_2": "Stadio San Siro, Milão",
-  "d8_0": "Aeroporto de Barcelona El Prat (BCN)",
-  "d8_1": "Park Güell, Barcelona",
-  "d8_2": "Bunkers del Carmel, Barcelona",
-  "d8_3": "Gràcia, Barcelona",
-  "d9_0": "Playa de la Barceloneta, Barcelona",
-  "d9_1": "Spotify Camp Nou, Barcelona",
-  "d9_2": "Mercat de Sant Antoni, Barcelona",
-  "d9_3": "Poble-sec, Barcelona",
-  "d10_0": "Sagrada Família, Barcelona",
-  "d10_1": "El Born, Barcelona",
-  "d11_0": "Estación de Madrid Puerta de Atocha, Madrid",
-  "d11_1": "Puerta del Sol, Madrid",
-  "d11_2": "Chamberí, Madrid",
-  "d12_0": "Parque del Retiro, Madrid",
-  "d12_1": "Museo del Prado, Madrid",
-  "d12_2": "Palacio Real de Madrid, Madrid",
-  "d12_3": "La Latina, Madrid",
-  "d13_0": "Estación de Toledo, Toledo",
-  "d13_1": "Catedral Primada de Toledo, Toledo",
-  "d13_2": "Estación de Toledo, Toledo",
-  "d14_0": "El Rastro, Madrid",
-  "d14_1": "Estadio Santiago Bernabéu, Madrid",
-  "d15_0": "Aeroporto Adolfo Suárez Madrid-Barajas (MAD)"
 };
 
 // Todas as 49 tarefas
@@ -358,23 +316,107 @@ const SEED_TASKS = [
   {id:"t49",c:"Offline e segurança",t:"Imprimir voo de volta e hotéis principais",w:"Opcional, como reserva se o celular falhar",u:""}
 ];
 
+// Roteiro separado: 1 linha = 1 deslocamento, check-in ou passeio
 const SEED_DAYS = [
-  {id:"d0",d:"24/01 dom",s:"Madrid → Roma",city:"Roma",items:["06h05 Chegada em Madrid; voo para Roma depois das 11h","15h00 Check-in + volta leve: Trevi, Pantheon e Piazza Navona"]},
-  {id:"d1",d:"25/01 seg",s:"Roma antiga + Eixo Sul",city:"Roma",items:["🏃 07h30 Corrida 10 km: Via Appia Antica","08h45 Banho e troca de roupa","09h45 Coliseu, Fórum e Palatino","14h00 Basílica de San Clemente","15h30 Campidoglio e Piazza Venezia","17h00 Aventino: Giardino degli Aranci + fechadura","20h00 Jantar romano em Testaccio"]},
-  {id:"d2",d:"26/01 ter",s:"Vaticano",city:"Roma",items:["08h30 Museus do Vaticano e Capela Sistina","14h00 Basílica de São Pedro","16h30 Castel Sant’Angelo"]},
-  {id:"d3",d:"27/01 qua",s:"Roma clássica + Coppedè",city:"Roma",items:["🏃 07h30 Corrida 10 km: Villa Borghese","08h45 Banho e troca de roupa","11h00 Galleria Borghese","13h15 Quartiere Coppedè","15h00 Piazza di Spagna e Campo de’ Fiori","19h30 Trastevere (jantar)"]},
-  {id:"d4",d:"28/01 qui",s:"Roma → Florença + Oltrarno",city:"Florença",items:["09h30 Trem Termini → Firenze S. M. Novella","13h30 Duomo, Signoria e Ponte Vecchio","15h00 Oltrarno: ateliês","16h15 Piazzale Michelangelo","19h30 Santo Spirito / San Frediano"]},
-  {id:"d5",d:"29/01 sex",s:"Florença + Siena / Lucca",city:"Florença",items:["🏃 07h15 Corrida 8–10 km: Arno e Cascine","09h30 Bate-volta Siena (ou Lucca)","16h30 Galleria dell’Accademia (David)","19h30 Bistecca alla fiorentina"]},
-  {id:"d6",d:"30/01 sáb",s:"Florença → Milão",city:"Milão",items:["09h30 Trem para Milano Centrale","14h00 Duomo e Galleria Vittorio Emanuele II","16h00 Castelo Sforzesco e Parco Sempione","19h00 Navigli"]},
-  {id:"d7",d:"31/01 dom",s:"Milão: Lincoln + Jogo",city:"Milão",items:["🏃 08h00 Corrida 8–10 km: Naviglio Martesana","11h00 Via Abramo Lincoln","Tarde/Noite: Milan x Juventus no San Siro"]},
-  {id:"d8",d:"01/02 seg",s:"Milão → Barcelona",city:"Barcelona",items:["Manhã: Voo Milão → Barcelona + check-in","15h00 Park Güell","17h00 Turó de la Rovira","19h00 Gràcia"]},
-  {id:"d9",d:"02/02 ter",s:"Barcelona: Orla + Camp Nou",city:"Barcelona",items:["🏃 08h00 Corrida 10 km: Barceloneta","12h30 Tour do Spotify Camp Nou","16h00 Mercat de Sant Antoni","19h30 Tapas em Poble-sec"]},
-  {id:"d10",d:"03/02 qua",s:"Barcelona: Sagrada + Bairros",city:"Barcelona",items:["09h30 Sagrada Família","14h30 El Born, La Ribera e Bairro Gótico"]},
-  {id:"d11",d:"04/02 qui",s:"Barcelona → Madrid",city:"Madrid",items:["10h00 Trem Sants → Atocha","15h00 Gran Vía, Sol e Plaza Mayor","19h30 Chamberí"]},
-  {id:"d12",d:"05/02 sex",s:"Madrid: Retiro + Prado",city:"Madrid",items:["🏃 08h00 Corrida 10 km: Parque del Retiro","10h30 Museu do Prado","15h00 Palácio Real e Templo de Debod","19h30 Tapas em La Latina"]},
-  {id:"d13",d:"06/02 sáb",s:"Toledo + Lavapiés",city:"Madrid",items:["08h45 Trem Atocha → Toledo","10h00 Catedral e Alcázar","18h30 Trem de volta"]},
-  {id:"d14",d:"07/02 dom",s:"Madrid Local + Bernabéu",city:"Madrid",items:["09h30 El Rastro","15h30 Tour do Santiago Bernabéu","19h30 Jantar de despedida"]},
-  {id:"d15",d:"08/02 seg",s:"Volta ao Brasil",city:"Madrid",items:["08h30 Saída para o aeroporto; voo 12h00"]}
+  {id:"d0",d:"24/01 dom",s:"Madrid → Roma",city:"Roma",items:[
+    "06h05 Chegada em Madrid (MAD) · conexão para Roma",
+    "13h55 Desembarque em Roma (FCO) → deslocamento até o hotel",
+    "15h00 Check-in no hotel em Roma",
+    "16h00 Fontana di Trevi",
+    "17h00 Pantheon",
+    "17h45 Piazza Navona"
+  ]},
+  {id:"d1",d:"25/01 seg",s:"Roma antiga + Eixo Sul",city:"Roma",items:[
+    "🏃 07h30 Corrida 10 km: Via Appia Antica",
+    "08h45 Banho e troca de roupa no hotel",
+    "09h45 Coliseu, Fórum e Palatino",
+    "14h00 Basílica de San Clemente",
+    "15h30 Campidoglio e Piazza Venezia",
+    "17h00 Aventino: Giardino degli Aranci",
+    "20h00 Jantar romano em Testaccio"
+  ]},
+  {id:"d2",d:"26/01 ter",s:"Vaticano",city:"Roma",items:[
+    "08h30 Museus do Vaticano e Capela Sistina",
+    "14h00 Basílica de São Pedro",
+    "16h30 Castel Sant’Angelo"
+  ]},
+  {id:"d3",d:"27/01 qua",s:"Roma clássica + Coppedè",city:"Roma",items:[
+    "🏃 07h30 Corrida 10 km: Villa Borghese",
+    "08h45 Banho e troca de roupa no hotel",
+    "11h00 Galleria Borghese",
+    "13h15 Quartiere Coppedè",
+    "15h00 Piazza di Spagna e Campo de’ Fiori",
+    "19h30 Trastevere (jantar)"
+  ]},
+  {id:"d4",d:"28/01 qui",s:"Roma → Florença + Oltrarno",city:"Florença",items:[
+    "09h30 Trem Roma Termini → Firenze S. M. Novella",
+    "11h30 Estação SMN → check-in no hotel em Florença",
+    "13h30 Duomo, Piazza della Signoria e Ponte Vecchio",
+    "15h00 Oltrarno: ateliês",
+    "16h15 Piazzale Michelangelo",
+    "19h30 Santo Spirito / San Frediano"
+  ]},
+  {id:"d5",d:"29/01 sex",s:"Florença + Siena / Lucca",city:"Florença",items:[
+    "🏃 07h15 Corrida 8–10 km: Arno e Cascine",
+    "09h30 Bate-volta Siena (ou Lucca)",
+    "16h30 Galleria dell’Accademia (David)",
+    "19h30 Bistecca alla fiorentina"
+  ]},
+  {id:"d6",d:"30/01 sáb",s:"Florença → Milão",city:"Milão",items:[
+    "09h30 Trem Florença → Milano Centrale",
+    "12h00 Milano Centrale → check-in no hotel em Milão",
+    "14h00 Duomo e Galleria Vittorio Emanuele II",
+    "16h00 Castelo Sforzesco e Parco Sempione",
+    "19h00 Navigli"
+  ]},
+  {id:"d7",d:"31/01 dom",s:"Milão: Lincoln + Jogo",city:"Milão",items:[
+    "🏃 08h00 Corrida 8–10 km: Naviglio Martesana",
+    "11h00 Via Abramo Lincoln",
+    "Tarde/Noite: Milan x Juventus no San Siro"
+  ]},
+  {id:"d8",d:"01/02 seg",s:"Milão → Barcelona",city:"Barcelona",items:[
+    "Manhã: Voo Milão → Barcelona (BCN)",
+    "12h00 Aeroporto BCN → check-in no hotel em Barcelona",
+    "15h00 Park Güell",
+    "17h00 Turó de la Rovira",
+    "19h00 Gràcia"
+  ]},
+  {id:"d9",d:"02/02 ter",s:"Barcelona: Orla + Camp Nou",city:"Barcelona",items:[
+    "🏃 08h00 Corrida 10 km: Barceloneta",
+    "12h30 Tour do Spotify Camp Nou",
+    "16h00 Mercat de Sant Antoni",
+    "19h30 Tapas em Poble-sec"
+  ]},
+  {id:"d10",d:"03/02 qua",s:"Barcelona: Sagrada + Bairros",city:"Barcelona",items:[
+    "09h30 Sagrada Família",
+    "14h30 El Born, La Ribera e Bairro Gótico"
+  ]},
+  {id:"d11",d:"04/02 qui",s:"Barcelona → Madrid",city:"Madrid",items:[
+    "10h00 Trem Barcelona Sants → Madrid Atocha",
+    "13h00 Estação Atocha → check-in no hotel em Madrid",
+    "15h00 Gran Vía, Sol e Plaza Mayor",
+    "19h30 Chamberí"
+  ]},
+  {id:"d12",d:"05/02 sex",s:"Madrid: Retiro + Prado",city:"Madrid",items:[
+    "🏃 08h00 Corrida 10 km: Parque del Retiro",
+    "10h30 Museu do Prado",
+    "15h00 Palácio Real e Templo de Debod",
+    "19h30 Tapas em La Latina"
+  ]},
+  {id:"d13",d:"06/02 sáb",s:"Toledo + Lavapiés",city:"Madrid",items:[
+    "08h45 Trem Atocha → Toledo",
+    "10h00 Catedral Primada e Alcázar de Toledo",
+    "18h30 Trem Toledo → Madrid Atocha"
+  ]},
+  {id:"d14",d:"07/02 dom",s:"Madrid Local + Bernabéu",city:"Madrid",items:[
+    "09h30 El Rastro",
+    "15h30 Tour do Santiago Bernabéu",
+    "19h30 Jantar de despedida"
+  ]},
+  {id:"d15",d:"08/02 seg",s:"Volta ao Brasil",city:"Madrid",items:[
+    "08h30 Hotel → Aeroporto Madrid-Barajas (MAD)",
+    "12h00 Voo de volta para o Brasil"
+  ]}
 ];
 
 const CITIES = ["Roma","Florença","Milão","Barcelona","Madrid"];
@@ -383,7 +425,7 @@ let state = {
   tasksList: SEED_TASKS, days: SEED_DAYS, taskData: {}, checks: {}, dayMeta: {},
   hotels: {}, budget: { brl: 0, rate: 6.30 }, expenses: []
 };
-let tab = "t", flt = "p", openT = new Set(), openR = new Set(), mt = 0, editingId = null;
+let tab = "t", flt = "p", openT = new Set(), openR = new Set(), mt = 0, editingId = null, editingRk = null;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -402,16 +444,68 @@ function inferCity(d){
   if(s.includes("florença") && !s.includes("→ milão")) return "Florença";
   return "Roma";
 }
-function cleanDest(itemText, city, key){
-  if(key && DEST_MAP[key]) return DEST_MAP[key];
-  const t = String(itemText||"")
-    .replace(/^[^\p{L}\p{N}]+/u,"")
-    .replace(/^\d{1,2}h\d{2}\s*/i,"")
-    .replace(/^.*:\s*/,"")
-    .split(/[,+;|]/)[0]
-    .trim();
-  return `${t}, ${city}`;
+
+function resolvePlace(text, city, hotelAddr){
+  const s = String(text||"").toLowerCase();
+  if(s.includes("check-in") || s.includes("banho") || s.includes("troca de roupa")) return hotelAddr || city;
+  if(s.includes("fco") || s.includes("fiumicino")) return "Aeroporto de Roma Fiumicino (FCO)";
+  if(s.includes("bcn") || s.includes("el prat") || s.includes("barcelona (bcn)")) return "Aeroporto de Barcelona El Prat (BCN)";
+  if(s.includes("mad") || s.includes("barajas")) return "Aeroporto Adolfo Suárez Madrid-Barajas (MAD)";
+  if(s.includes("trevi")) return "Fontana di Trevi, Roma";
+  if(s.includes("pantheon")) return "Pantheon, Roma";
+  if(s.includes("navona")) return "Piazza Navona, Roma";
+  if(s.includes("appia")) return "Via Appia Antica, Roma";
+  if(s.includes("coliseu")) return "Coliseu, Roma";
+  if(s.includes("san clemente")) return "Basilica di San Clemente, Roma";
+  if(s.includes("campidoglio")) return "Piazza del Campidoglio, Roma";
+  if(s.includes("giardino degli aranci") || s.includes("aventino")) return "Giardino degli Aranci, Roma";
+  if(s.includes("testaccio")) return "Testaccio, Roma";
+  if(s.includes("museus do vaticano")) return "Museus do Vaticano, Roma";
+  if(s.includes("são pedro")) return "Basilica di San Pietro, Vaticano";
+  if(s.includes("sant’angelo") || s.includes("sant'angelo")) return "Castel Sant'Angelo, Roma";
+  if(s.includes("galleria borghese")) return "Galleria Borghese, Roma";
+  if(s.includes("villa borghese")) return "Villa Borghese, Roma";
+  if(s.includes("coppedè")) return "Quartiere Coppedè, Roma";
+  if(s.includes("piazza di spagna")) return "Piazza di Spagna, Roma";
+  if(s.includes("trastevere")) return "Trastevere, Roma";
+  if(s.includes("firenze s. m. novella") || s.includes("estação smn")) return "Stazione di Firenze Santa Maria Novella, Florença";
+  if(s.includes("duomo") && city==="Florença") return "Duomo di Firenze, Florença";
+  if(s.includes("oltrarno")) return "Oltrarno, Florença";
+  if(s.includes("piazzale michelangelo")) return "Piazzale Michelangelo, Florença";
+  if(s.includes("santo spirito")) return "Piazza Santo Spirito, Florença";
+  if(s.includes("cascine")) return "Parco delle Cascine, Florença";
+  if(s.includes("siena")) return "Piazza del Campo, Siena";
+  if(s.includes("accademia")) return "Galleria dell'Accademia, Florença";
+  if(s.includes("milano centrale")) return "Milano Centrale, Milão";
+  if(s.includes("duomo") && city==="Milão") return "Duomo di Milano, Milão";
+  if(s.includes("sforzesco")) return "Castello Sforzesco, Milão";
+  if(s.includes("navigli")) return "Navigli, Milão";
+  if(s.includes("martesana")) return "Naviglio Martesana, Milão";
+  if(s.includes("lincoln")) return "Via Abramo Lincoln, Milão";
+  if(s.includes("san siro")) return "Stadio San Siro, Milão";
+  if(s.includes("park güell")) return "Park Güell, Barcelona";
+  if(s.includes("rovira")) return "Bunkers del Carmel, Barcelona";
+  if(s.includes("gràcia")) return "Gràcia, Barcelona";
+  if(s.includes("barceloneta")) return "Playa de la Barceloneta, Barcelona";
+  if(s.includes("camp nou")) return "Spotify Camp Nou, Barcelona";
+  if(s.includes("sant antoni")) return "Mercat de Sant Antoni, Barcelona";
+  if(s.includes("poble-sec")) return "Poble-sec, Barcelona";
+  if(s.includes("sagrada família")) return "Sagrada Família, Barcelona";
+  if(s.includes("el born")) return "El Born, Barcelona";
+  if(s.includes("atocha")) return "Estación de Madrid Puerta de Atocha, Madrid";
+  if(s.includes("gran vía") || s.includes("sol")) return "Puerta del Sol, Madrid";
+  if(s.includes("chamberí")) return "Chamberí, Madrid";
+  if(s.includes("retiro")) return "Parque del Retiro, Madrid";
+  if(s.includes("prado")) return "Museo del Prado, Madrid";
+  if(s.includes("palácio real")) return "Palacio Real de Madrid, Madrid";
+  if(s.includes("la latina")) return "La Latina, Madrid";
+  if(s.includes("toledo")) return "Catedral Primada de Toledo, Toledo";
+  if(s.includes("el rastro")) return "El Rastro, Madrid";
+  if(s.includes("bernabéu")) return "Estadio Santiago Bernabéu, Madrid";
+  const cleaned = String(text||"").replace(/^[^\p{L}\p{N}]+/u,"").replace(/^\d{1,2}h\d{2}\s*/i,"").replace(/^.*:\s*/,"").split(/[,+;|→]/)[0].trim();
+  return `${cleaned}, ${city}`;
 }
+
 function mapsUrl(origin, dest){
   const base = "https://www.google.com/maps/dir/?api=1&travelmode=transit";
   const o = origin ? `&origin=${encodeURIComponent(origin)}` : "";
@@ -422,7 +516,6 @@ async function saveState(patch){
   catch(e){ say("Erro ao salvar no Firebase."); console.error(e); }
 }
 
-// Helper unificado priorizando models/gemini-3.5-flash-lite
 async function callGeminiWithFile(key, file, prompt){
   const base64 = await new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -431,12 +524,7 @@ async function callGeminiWithFile(key, file, prompt){
     r.readAsDataURL(file);
   });
   const mime = file.type || "application/pdf";
-  const candidates = [
-    "models/gemini-3.5-flash-lite",
-    "models/gemini-3.5-flash",
-    "models/gemini-3.0-flash",
-    "models/gemini-2.0-flash"
-  ];
+  const candidates = ["models/gemini-3.5-flash-lite","models/gemini-3.5-flash","models/gemini-3.0-flash","models/gemini-2.0-flash"];
   let lastErr = "";
   for(const modelName of candidates){
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
@@ -459,13 +547,9 @@ async function callGeminiWithFile(key, file, prompt){
   throw new Error(lastErr);
 }
 
-// Leitura automática de PDF/Foto em Tarefas e Roteiro
 async function readVoucherWithAI(file, scope, id){
   const key = localStorage.getItem("gemini_api_key") || "";
-  if(!key){
-    $("#cfgModal").classList.add("open");
-    return say("Cole sua chave do Gemini em ⚙️ IA para ativar a leitura automática.");
-  }
+  if(!key){ $("#cfgModal").classList.add("open"); return say("Cole sua chave do Gemini em ⚙️ IA."); }
   say("✨ Lendo voucher automaticamente com IA…");
   try{
     const prompt = `Você é um assistente de viagem na Europa (Roma, Florença, Milão, Barcelona, Madrid).
@@ -494,21 +578,13 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
       if(combinedNotes) { state.dayMeta[id].info = combinedNotes; patch.info = combinedNotes; }
       await saveState({ dayMeta: { [id]: patch } });
     }
-    render();
-    say("✨ Voucher preenchido (" + modelName + ")!");
-  }catch(err){
-    console.error(err);
-    say("Erro " + err.message);
-  }
+    render(); say("✨ Voucher preenchido (" + modelName + ")!");
+  }catch(err){ console.error(err); say("Erro " + err.message); }
 }
 
-// Leitura automática de Cupom Fiscal / Recibo na aba Custos
 async function readReceiptWithAI(file){
   const key = localStorage.getItem("gemini_api_key") || "";
-  if(!key){
-    $("#cfgModal").classList.add("open");
-    return say("Cole sua chave do Gemini em ⚙️ IA para ler cupons fiscais.");
-  }
+  if(!key){ $("#cfgModal").classList.add("open"); return say("Cole sua chave do Gemini em ⚙️ IA."); }
   say("✨ Lendo cupom / recibo com IA…");
   try{
     const prompt = `Você é um assistente financeiro de viagem na Europa.
@@ -527,16 +603,11 @@ Leia este cupom fiscal, recibo ou voucher e responda APENAS em JSON válido (sem
     if(EXP_CATS.includes(parsed.cat) && $("#exCat")) $("#exCat").value = parsed.cat;
     if([...CITIES,"Geral"].includes(parsed.city) && $("#exCity")) $("#exCity").value = parsed.city;
     say("✨ Dados preenchidos (" + modelName + ")! Confira e toque em Salvar despesa.");
-  }catch(err){
-    console.error(err);
-    say("Erro " + err.message);
-  }
+  }catch(err){ console.error(err); say("Erro " + err.message); }
 }
 
-// Mesclagem automática: preserva checks, notas, links e adiciona as tarefas faltantes
 onSnapshot(tripRef, (snap) => {
-  $("#st").textContent = "● Sincronizado";
-  $("#st").classList.add("ok");
+  $("#st").textContent = "● Sincronizado"; $("#st").classList.add("ok");
   if(snap.exists()){
     const d = snap.data();
     let tList = Array.isArray(d.tasksList) ? [...d.tasksList] : [];
@@ -565,10 +636,7 @@ function calcTotals(){
   const rate = getRate();
   const budBrl = Number(state.budget.brl || 0);
   const budEur = budBrl / rate;
-  const spentBrl = state.expenses.reduce((sum, e) => {
-    const v = Number(e.val || 0);
-    return sum + (e.cur === "EUR" ? v * rate : v);
-  }, 0);
+  const spentBrl = state.expenses.reduce((sum, e) => sum + (e.cur === "EUR" ? Number(e.val||0) * rate : Number(e.val||0)), 0);
   const spentEur = spentBrl / rate;
   return { rate, budBrl, budEur, spentBrl, spentEur, remBrl: budBrl - spentBrl, remEur: budEur - spentEur };
 }
@@ -577,7 +645,6 @@ function render(){
   const rk = state.days.reduce((n,d)=>n+d.items.length,0);
   const rd = Object.values(state.checks).filter(Boolean).length;
   const dn = state.tasksList.filter(t => (state.taskData[t.id]||{}).done).length;
-
   if(tab==="t"){
     const pct = state.tasksList.length ? Math.round(dn/state.tasksList.length*100) : 0;
     $("#sum").textContent = `${dn} de ${state.tasksList.length} tarefas feitas`;
@@ -592,7 +659,6 @@ function render(){
     $("#sum").textContent = `Gasto: ${money(t.spentBrl,"BRL")} (${money(t.spentEur,"EUR")})`;
     $("#pct").textContent = t.budBrl > 0 ? pct + "%" : "—"; $("#pb").style.width = pct + "%";
   }
-
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v===tab));
   document.querySelectorAll("#fl button").forEach(b => b.classList.toggle("on", b.dataset.v===flt));
   $("#fl").style.display = tab==="t" ? "flex" : "none";
@@ -662,11 +728,14 @@ function renderTasks(){
 
 function renderDays(){
   const hotelsHtml = `<details class="hotels-box">
-    <summary>🏨 Meus Hotéis (base para o botão "Gerar rota") ▾</summary>
+    <summary>🏨 Meus Hotéis (base para as rotas) ▾</summary>
     <div class="g">
       ${CITIES.map(c => `<label>${c}<input type="text" data-hotel="${c}" placeholder="Endereço ou bairro em ${c}" value="${esc(state.hotels[c]||"")}"></label>`).join("")}
     </div>
-  </details>`;
+  </details>
+  <div class="rk-top-bar">
+    <button type="button" class="btn-sm" data-a="reset-rk">↻ Atualizar para roteiro separado (1 linha = 1 passo)</button>
+  </div>`;
 
   return hotelsHtml + state.days.map((d,di) => {
     const city = inferCity(d);
@@ -679,7 +748,9 @@ function renderDays(){
       const tipText = meta.info || DEFAULT_TIPS[k] || "";
       const lc = Array.isArray(meta.links) ? meta.links.length : 0;
       const hasInfo = !!(meta.info || DEFAULT_TIPS[k] || meta.gate);
-      const dest = cleanDest(x, city, k);
+      const dest = resolvePlace(x, city, hotelAddr);
+      const prevDest = j > 0 ? resolvePlace(d.items[j-1], city, hotelAddr) : hotelAddr;
+      const isTransferToHotel = /→\s*(check-in|hotel)/i.test(x);
       return `<div class="rk-card">
         <div class="rk-top">
           <input type="checkbox" class="rk-chk" data-k="${k}" ${on?"checked":""}>
@@ -695,8 +766,12 @@ function renderDays(){
         </div>
         ${o ? `<div class="rk-det">
           <div class="map-bar">
-            <a class="btn-sm btn-map" href="${mapsUrl(hotelAddr, dest)}" target="_blank" rel="noopener">🚇 Rota do hotel (${esc(city)})</a>
-            <a class="btn-sm btn-map" href="${mapsUrl("", dest)}" target="_blank" rel="noopener">📍 Da minha localização</a>
+            ${isTransferToHotel
+              ? `<a class="btn-sm btn-map" href="${mapsUrl(dest, hotelAddr || city)}" target="_blank" rel="noopener">🚇 Rota até o hotel (${esc(city)})</a>`
+              : `${j > 0 ? `<a class="btn-sm btn-map" href="${mapsUrl(prevDest, dest)}" target="_blank" rel="noopener">🔄 Do passo anterior</a>` : ""}
+                 <a class="btn-sm btn-map-alt" href="${mapsUrl(hotelAddr, dest)}" target="_blank" rel="noopener">🏨 Do hotel</a>`
+            }
+            <a class="btn-sm btn-map-alt" href="${mapsUrl("", dest)}" target="_blank" rel="noopener">📍 Meu GPS</a>
           </div>
           <label class="up-auto">📄 Enviar voucher (PDF/foto) — lê e preenche este passo
             <input type="file" data-a="ai-up" data-scope="r" data-id="${esc(k)}" accept="application/pdf,image/*" hidden>
@@ -706,11 +781,18 @@ function renderDays(){
             <label>Portão / Plataforma / Endereço<input type="text" data-rkf="gate" data-k="${k}" placeholder="Ex.: T4 · Portão H12" value="${esc(meta.gate||"")}"></label>
             <label>Horário / Reserva<input type="text" data-rkf="time" data-k="${k}" placeholder="Ex.: 11h30 · #123" value="${esc(meta.time||"")}"></label>
           </div>
-          <label>Editar guia, onde pegar trem, onde descer<textarea rows="4" data-rkf="info" data-k="${k}" placeholder="Ex.: Como sair do aeroporto, onde pegar o trem, onde descer...">${esc(meta.info||"")}</textarea></label>
+          <label>Editar guia, onde pegar trem, onde descer<textarea rows="3" data-rkf="info" data-k="${k}" placeholder="Ex.: Como sair do aeroporto, qual metrô pegar...">${esc(meta.info||"")}</textarea></label>
           <label>Links (Maps, ingressos, PDF no Drive)</label>
           ${renderLinksSection("r", k, meta.links, "")}
-          <div class="row-actions">
-            <button type="button" class="btn-sm btn-del" data-a="del-rk" data-di="${di}" data-ii="${j}">🗑 Remover item</button>
+          <div class="rk-tools">
+            <div class="rk-order">
+              <button type="button" class="btn-sm" data-a="mv-rk" data-di="${di}" data-ii="${j}" data-dir="-1" ${j===0?"disabled":""}>↑ Subir</button>
+              <button type="button" class="btn-sm" data-a="mv-rk" data-di="${di}" data-ii="${j}" data-dir="1" ${j===d.items.length-1?"disabled":""}>↓ Descer</button>
+            </div>
+            <div style="display:flex;gap:5px">
+              <button type="button" class="btn-sm" data-a="edit-rk" data-di="${di}" data-ii="${j}">✏️ Editar</button>
+              <button type="button" class="btn-sm btn-del" data-a="del-rk" data-di="${di}" data-ii="${j}">🗑</button>
+            </div>
           </div>
         </div>` : ""}
       </div>`;
@@ -724,23 +806,10 @@ function renderCosts(){
   const t = calcTotals();
   return `
   <div class="stat-grid">
-    <div class="stat">
-      <small>Orçamento</small>
-      <b>${money(t.budBrl,"BRL")}</b>
-      <span class="sub">≈ ${money(t.budEur,"EUR")}</span>
-    </div>
-    <div class="stat">
-      <small>Já gasto</small>
-      <b>${money(t.spentBrl,"BRL")}</b>
-      <span class="sub">≈ ${money(t.spentEur,"EUR")}</span>
-    </div>
-    <div class="stat ${t.remBrl<0?"over":"ok"}">
-      <small>Disponível</small>
-      <b>${money(t.remBrl,"BRL")}</b>
-      <span class="sub">≈ ${money(t.remEur,"EUR")}</span>
-    </div>
+    <div class="stat"><small>Orçamento</small><b>${money(t.budBrl,"BRL")}</b><span class="sub">≈ ${money(t.budEur,"EUR")}</span></div>
+    <div class="stat"><small>Já gasto</small><b>${money(t.spentBrl,"BRL")}</b><span class="sub">≈ ${money(t.spentEur,"EUR")}</span></div>
+    <div class="stat ${t.remBrl<0?"over":"ok"}"><small>Disponível</small><b>${money(t.remBrl,"BRL")}</b><span class="sub">≈ ${money(t.remEur,"EUR")}</span></div>
   </div>
-
   <div class="card">
     <h3 style="margin:0 0 8px;font-size:15px;color:var(--ac2)">🎯 Orçamento unificado & Cotação</h3>
     <div class="g3">
@@ -749,7 +818,6 @@ function renderCosts(){
       <label>Cotação € → R$<input type="number" step="0.01" data-bud="rate" value="${t.rate.toFixed(2)}" placeholder="Ex.: 6.30"></label>
     </div>
   </div>
-
   <div class="card">
     <h3 style="margin:0 0 8px;font-size:15px;color:var(--ac)">＋ Lançar despesa</h3>
     <label class="up-auto" style="margin-bottom:10px">📷 Ler cupom fiscal / voucher (foto ou PDF) — preenche sozinho
@@ -767,25 +835,15 @@ function renderCosts(){
       <label>Cidade<select id="exCity">${CITIES.map(c=>`<option>${c}</option>`).join("")}<option>Geral</option></select></label>
       <label>Quem pagou<select id="exWho"><option>Saulo</option><option>Brena</option></select></label>
     </div>
-    <div class="row-actions" style="margin-top:10px">
-      <button type="button" class="btn-sm btn-pri" data-a="add-exp">Salvar despesa</button>
-    </div>
+    <div class="row-actions" style="margin-top:10px"><button type="button" class="btn-sm btn-pri" data-a="add-exp">Salvar despesa</button></div>
   </div>
-
   <div class="card">
     <h3 style="margin:0 0 6px;font-size:15px;color:var(--ac2)">🧾 Despesas lançadas (${state.expenses.length})</h3>
     ${state.expenses.length ? state.expenses.map((e,i) => {
-      const v = Number(e.val||0);
-      const eq = e.cur==="EUR" ? money(v*t.rate,"BRL") : money(v/t.rate,"EUR");
+      const v = Number(e.val||0), eq = e.cur==="EUR" ? money(v*t.rate,"BRL") : money(v/t.rate,"EUR");
       return `<div class="exp-row">
-        <div class="exp-info">
-          <b>${esc(e.desc)}</b>
-          <small>${esc(e.cat)} · ${esc(e.city)} · ${esc(e.who)} · ${fd(e.date)}</small>
-        </div>
-        <div class="exp-val-box">
-          <span class="exp-val">${money(v, e.cur)}</span>
-          <span class="exp-val-sub">≈ ${eq}</span>
-        </div>
+        <div class="exp-info"><b>${esc(e.desc)}</b><small>${esc(e.cat)} · ${esc(e.city)} · ${esc(e.who)} · ${fd(e.date)}</small></div>
+        <div class="exp-val-box"><span class="exp-val">${money(v, e.cur)}</span><span class="exp-val-sub">≈ ${eq}</span></div>
         <button type="button" class="ex" data-a="del-exp" data-ei="${i}" title="Remover">×</button>
       </div>`;
     }).reverse().join("") : `<div style="color:var(--mut);font-size:13px;padding:6px 0">Nenhuma despesa lançada ainda.</div>`}
@@ -802,7 +860,25 @@ document.addEventListener("click", e => {
   else if(a==="flt"){ flt = b.dataset.v; render(); }
   else if(a==="tog-t" && tid){ openT.has(tid) ? openT.delete(tid) : openT.add(tid); render(); }
   else if(a==="tog-r"){ const k = b.dataset.k; openR.has(k) ? openR.delete(k) : openR.add(k); render(); }
-  else if(a==="add-link"){
+  else if(a==="reset-rk"){
+    if(confirm("Atualizar a lista do roteiro para a versão separada (deslocamento, check-in e passeios em linhas distintas)? Suas tarefas, hotéis e custos não serão apagados.")){
+      state.days = SEED_DAYS;
+      saveState({ days: state.days });
+      render();
+    }
+  } else if(a==="mv-rk"){
+    const di = +b.dataset.di, ii = +b.dataset.ii, dir = +b.dataset.dir;
+    const items = state.days[di].items, ni = ii + dir;
+    if(ni < 0 || ni >= items.length) return;
+    [items[ii], items[ni]] = [items[ni], items[ii]];
+    saveState({ days: state.days });
+    render();
+  } else if(a==="edit-rk"){
+    const di = +b.dataset.di, ii = +b.dataset.ii;
+    editingRk = { di, ii };
+    $("#rkEditText").value = state.days[di].items[ii] || "";
+    $("#rkModal").classList.add("open");
+  } else if(a==="add-link"){
     const sc = b.dataset.scope, id = b.dataset.id;
     const nEl = document.getElementById(`ln_${sc}_${id}`), uEl = document.getElementById(`lu_${sc}_${id}`);
     const n = (nEl.value||"").trim() || "Link";
@@ -812,13 +888,11 @@ document.addEventListener("click", e => {
     if(sc==="t"){
       state.taskData[id] = state.taskData[id] || {};
       const links = Array.isArray(state.taskData[id].links) ? [...state.taskData[id].links] : [];
-      links.push({ n, u }); state.taskData[id].links = links;
-      saveState({ taskData: { [id]: { links } } });
+      links.push({ n, u }); state.taskData[id].links = links; saveState({ taskData: { [id]: { links } } });
     } else {
       state.dayMeta[id] = state.dayMeta[id] || {};
       const links = Array.isArray(state.dayMeta[id].links) ? [...state.dayMeta[id].links] : [];
-      links.push({ n, u }); state.dayMeta[id].links = links;
-      saveState({ dayMeta: { [id]: { links } } });
+      links.push({ n, u }); state.dayMeta[id].links = links; saveState({ dayMeta: { [id]: { links } } });
     }
     nEl.value = ""; uEl.value = ""; render();
   } else if(a==="del-link"){
@@ -832,120 +906,79 @@ document.addEventListener("click", e => {
     }
     render();
   } else if(a==="del-legacy"){
-    const id = b.dataset.id; state.taskData[id].vu = "";
-    saveState({ taskData: { [id]: { vu: "" } } }); render();
+    const id = b.dataset.id; state.taskData[id].vu = ""; saveState({ taskData: { [id]: { vu: "" } } }); render();
   } else if(a==="del-task" && tid){
-    if(confirm("Excluir esta tarefa?")){
-      state.tasksList = state.tasksList.filter(x => x.id !== tid);
-      saveState({ tasksList: state.tasksList }); render();
-    }
+    if(confirm("Excluir esta tarefa?")){ state.tasksList = state.tasksList.filter(x => x.id !== tid); saveState({ tasksList: state.tasksList }); render(); }
   } else if(a==="edit-task" && tid){
-    const item = state.tasksList.find(x => x.id === tid);
-    if(!item) return;
+    const item = state.tasksList.find(x => x.id === tid); if(!item) return;
     editingId = tid; $("#mTitle").textContent = "Editar tarefa";
     $("#mCat").value = item.c || "Outras"; $("#mText").value = item.t || "";
     $("#mWhen").value = item.w || ""; $("#mUrl").value = item.u || "";
     $("#modal").classList.add("open");
   } else if(a==="add-rk"){
-    const di = +b.dataset.di, inp = $("#add_"+di), val = (inp.value||"").trim();
-    if(!val) return;
-    state.days[di].items.push(val); inp.value = "";
-    saveState({ days: state.days }); render();
+    const di = +b.dataset.di, inp = $("#add_"+di), val = (inp.value||"").trim(); if(!val) return;
+    state.days[di].items.push(val); inp.value = ""; saveState({ days: state.days }); render();
   } else if(a==="del-rk"){
     const di = +b.dataset.di, ii = +b.dataset.ii;
-    if(confirm("Remover este item do roteiro?")){
-      state.days[di].items.splice(ii, 1); saveState({ days: state.days }); render();
-    }
+    if(confirm("Remover este item do roteiro?")){ state.days[di].items.splice(ii, 1); saveState({ days: state.days }); render(); }
   } else if(a==="add-exp"){
-    const desc = ($("#exDesc").value||"").trim();
-    const val = parseFloat($("#exVal").value);
+    const desc = ($("#exDesc").value||"").trim(), val = parseFloat($("#exVal").value);
     if(!desc || isNaN(val) || val<=0) return say("Preencha descrição e valor válido.");
     const today = new Date().toISOString().slice(0,10);
-    state.expenses.push({
-      id: "e" + Date.now(), desc, val, cur: $("#exCur").value,
-      cat: $("#exCat").value, city: $("#exCity").value, who: $("#exWho").value, date: today
-    });
-    saveState({ expenses: state.expenses });
-    render();
+    state.expenses.push({ id: "e" + Date.now(), desc, val, cur: $("#exCur").value, cat: $("#exCat").value, city: $("#exCity").value, who: $("#exWho").value, date: today });
+    saveState({ expenses: state.expenses }); render();
   } else if(a==="del-exp"){
-    const ei = +b.dataset.ei;
-    state.expenses.splice(ei, 1);
-    saveState({ expenses: state.expenses });
-    render();
+    state.expenses.splice(+b.dataset.ei, 1); saveState({ expenses: state.expenses }); render();
   }
 });
 
 document.addEventListener("change", e => {
   const x = e.target;
-  if(x.dataset.a === "ai-up"){
-    const file = x.files && x.files[0];
-    if(file) readVoucherWithAI(file, x.dataset.scope, x.dataset.id);
-    x.value = ""; return;
-  }
-  if(x.dataset.a === "ai-receipt"){
-    const file = x.files && x.files[0];
-    if(file) readReceiptWithAI(file);
-    x.value = ""; return;
-  }
-  if(x.dataset.hotel){
-    const c = x.dataset.hotel;
-    state.hotels[c] = x.value;
-    saveState({ hotels: { [c]: x.value } }); return;
-  }
+  if(x.dataset.a === "ai-up"){ const f = x.files && x.files[0]; if(f) readVoucherWithAI(f, x.dataset.scope, x.dataset.id); x.value = ""; return; }
+  if(x.dataset.a === "ai-receipt"){ const f = x.files && x.files[0]; if(f) readReceiptWithAI(f); x.value = ""; return; }
+  if(x.dataset.hotel){ state.hotels[x.dataset.hotel] = x.value; saveState({ hotels: { [x.dataset.hotel]: x.value } }); return; }
   if(x.dataset.bud){
-    const k = x.dataset.bud;
-    const val = parseFloat(x.value) || 0;
-    const rate = getRate();
-    if(k === "rate"){
-      state.budget.rate = val > 0 ? val : 6.30;
-    } else if(k === "brl"){
-      state.budget.brl = val;
-    } else if(k === "eur"){
-      state.budget.brl = val * rate;
-    }
-    saveState({ budget: { brl: state.budget.brl, rate: state.budget.rate } });
-    render(); return;
+    const k = x.dataset.bud, val = parseFloat(x.value) || 0, rate = getRate();
+    if(k === "rate") state.budget.rate = val > 0 ? val : 6.30;
+    else if(k === "brl") state.budget.brl = val;
+    else if(k === "eur") state.budget.brl = val * rate;
+    saveState({ budget: { brl: state.budget.brl, rate: state.budget.rate } }); render(); return;
   }
   if(x.dataset.rkf){
     const k = x.dataset.k, f = x.dataset.rkf;
-    state.dayMeta[k] = state.dayMeta[k] || {};
-    state.dayMeta[k][f] = x.value;
+    state.dayMeta[k] = state.dayMeta[k] || {}; state.dayMeta[k][f] = x.value;
     saveState({ dayMeta: { [k]: { [f]: x.value } } }); return;
   }
   if(x.dataset.k && x.type==="checkbox"){
-    state.checks[x.dataset.k] = x.checked;
-    saveState({ checks: { [x.dataset.k]: x.checked } });
-    render(); return;
+    state.checks[x.dataset.k] = x.checked; saveState({ checks: { [x.dataset.k]: x.checked } }); render(); return;
   }
-  const t = x.closest(".task"), tid = t && t.dataset.id;
-  if(!tid) return;
+  const t = x.closest(".task"), tid = t && t.dataset.id; if(!tid) return;
   state.taskData[tid] = state.taskData[tid] || {};
   if(x.dataset.a==="chk"){
-    state.taskData[tid].done = x.checked;
-    if(x.checked) openT.add(tid);
-    saveState({ taskData: { [tid]: { done: x.checked } } });
-    render();
+    state.taskData[tid].done = x.checked; if(x.checked) openT.add(tid);
+    saveState({ taskData: { [tid]: { done: x.checked } } }); render();
   } else if(x.dataset.f){
-    state.taskData[tid][x.dataset.f] = x.value;
-    saveState({ taskData: { [tid]: { [x.dataset.f]: x.value } } });
+    state.taskData[tid][x.dataset.f] = x.value; saveState({ taskData: { [tid]: { [x.dataset.f]: x.value } } });
   }
 });
 
-$("#btnCfg").addEventListener("click", () => {
-  $("#cfgKey").value = localStorage.getItem("gemini_api_key") || "";
-  $("#cfgModal").classList.add("open");
-});
+$("#btnCfg").addEventListener("click", () => { $("#cfgKey").value = localStorage.getItem("gemini_api_key") || ""; $("#cfgModal").classList.add("open"); });
 $("#cfgCancel").addEventListener("click", () => $("#cfgModal").classList.remove("open"));
-$("#cfgSave").addEventListener("click", () => {
-  localStorage.setItem("gemini_api_key", $("#cfgKey").value.trim());
-  $("#cfgModal").classList.remove("open");
-  say("Chave salva neste celular ✔");
+$("#cfgSave").addEventListener("click", () => { localStorage.setItem("gemini_api_key", $("#cfgKey").value.trim()); $("#cfgModal").classList.remove("open"); say("Chave salva neste celular ✔"); });
+
+$("#rkCancel").addEventListener("click", () => $("#rkModal").classList.remove("open"));
+$("#rkSave").addEventListener("click", () => {
+  if(!editingRk) return;
+  const val = $("#rkEditText").value.trim();
+  if(!val) return alert("Digite o texto da atividade.");
+  state.days[editingRk.di].items[editingRk.ii] = val;
+  $("#rkModal").classList.remove("open");
+  saveState({ days: state.days }); render();
 });
 
 $("#btnNewTask").addEventListener("click", () => {
   editingId = null; $("#mTitle").textContent = "Nova tarefa";
-  $("#mText").value = ""; $("#mWhen").value = ""; $("#mUrl").value = "";
-  $("#modal").classList.add("open");
+  $("#mText").value = ""; $("#mWhen").value = ""; $("#mUrl").value = ""; $("#modal").classList.add("open");
 });
 $("#mCancel").addEventListener("click", () => $("#modal").classList.remove("open"));
 $("#mSave").addEventListener("click", () => {
@@ -955,8 +988,7 @@ $("#mSave").addEventListener("click", () => {
     const idx = state.tasksList.findIndex(x => x.id === editingId);
     if(idx > -1) state.tasksList[idx] = { id: editingId, c, t, w, u };
   } else { state.tasksList.push({ id: "t" + Date.now(), c, t, w, u }); }
-  $("#modal").classList.remove("open");
-  saveState({ tasksList: state.tasksList }); render();
+  $("#modal").classList.remove("open"); saveState({ tasksList: state.tasksList }); render();
 });
 
 render();
