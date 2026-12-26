@@ -82,6 +82,8 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .ex{border:0;background:rgba(111,98,89,.1);color:var(--mut);width:28px;height:28px;border-radius:8px;font-size:13px;cursor:pointer;flex:none}
 .det{margin-top:11px;display:grid;gap:9px;border-top:1px dashed var(--bd);padding-top:11px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:480px){.g3{grid-template-columns:1fr 1fr}}
 label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}
 input[type=text],input[type=number],input[type=date],input[type=time],input[type=url],input[type=password],select,textarea{
   font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);width:100%;
@@ -126,9 +128,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 
 .map-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center;box-shadow:var(--shadow-sm)}
-.stat small{display:block;font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.stat b{display:block;font-size:15px;margin-top:3px;color:var(--tx)}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 8px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat small{display:block;font-size:10.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stat b{display:block;font-size:14.5px;margin-top:3px;color:var(--tx)}
+.stat span.sub{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;font-weight:600}
 .stat.ok b{color:var(--olive)}
 .stat.over b{color:var(--err)}
 .exp-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--bd)}
@@ -136,7 +139,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 .exp-info{min-width:0;flex:1}
 .exp-info b{display:block;font-size:14px}
 .exp-info small{color:var(--mut);font-size:12px}
-.exp-val{font-weight:800;font-size:14px;white-space:nowrap;color:var(--ac)}
+.exp-val-box{text-align:right;white-space:nowrap}
+.exp-val{font-weight:800;font-size:14px;color:var(--ac);display:block}
+.exp-val-sub{font-size:11px;color:var(--mut);display:block}
 .hotels-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 13px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
 .hotels-box summary{font-weight:800;font-size:13.5px;color:var(--ac2);cursor:pointer;list-style:none}
 .hotels-box .g{margin-top:8px}
@@ -319,7 +324,7 @@ const CITIES = ["Roma","Florença","Milão","Barcelona","Madrid"];
 const EXP_CATS = ["Alimentação","Transporte","Ingressos","Hospedagem","Voos e trens","Compras","Extras"];
 let state = {
   tasksList: SEED_TASKS, days: SEED_DAYS, taskData: {}, checks: {}, dayMeta: {},
-  hotels: {}, budget: { eur: 0, brl: 0 }, expenses: []
+  hotels: {}, budget: { brl: 0, rate: 6.30 }, expenses: []
 };
 let tab = "t", flt = "p", openT = new Set(), openR = new Set(), mt = 0, editingId = null;
 
@@ -328,7 +333,8 @@ const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 const link = u => /^[\w.-]+(\/[\S]*)?$/.test(u||"") ? '<a href="https://'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>' : esc(u||"");
 const fd = d => d ? d.slice(8,10)+"/"+d.slice(5,7) : "";
 const money = (v, cur) => (cur==="BRL" ? "R$ " : "€ ") + Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const say = t => { $("#msg").textContent = t; clearTimeout(mt); if(t) mt = setTimeout(()=> $("#msg").textContent="", 5000); };
+const say = t => { $("#msg").textContent = t; clearTimeout(mt); if(t) mt = setTimeout(()=> $("#msg").textContent="", 6000); };
+const getRate = () => { const r = Number(state.budget && state.budget.rate); return r > 0 ? r : 6.30; };
 
 function inferCity(d){
   if(d.city) return d.city;
@@ -353,7 +359,7 @@ async function saveState(patch){
   catch(e){ say("Erro ao salvar no Firebase."); console.error(e); }
 }
 
-// Helper unificado para chamar o melhor modelo de visão/texto disponível na chave
+// Helper unificado priorizando models/gemini-3.5-flash-lite
 async function callGeminiWithFile(key, file, prompt){
   const base64 = await new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -362,37 +368,32 @@ async function callGeminiWithFile(key, file, prompt){
     r.readAsDataURL(file);
   });
   const mime = file.type || "application/pdf";
-  const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-  const listData = await listRes.json().catch(()=>({}));
-  if(!listRes.ok) throw new Error("Lista " + listRes.status + ": " + (listData?.error?.message || ""));
-  const available = (listData.models || []).filter(m =>
-    (m.supportedGenerationMethods || []).includes("generateContent") &&
-    /gemini/i.test(m.name) &&
-    !/tts|audio|embedding|imagen|veo|live/i.test(m.name)
-  );
-  if(!available.length) throw new Error("Nenhum modelo de visão disponível para essa chave.");
-  const preferred =
-    available.find(m => /models\/gemini-2\.5-flash$/i.test(m.name)) ||
-    available.find(m => /models\/gemini-2\.0-flash$/i.test(m.name)) ||
-    available.find(m => /flash/i.test(m.name)) ||
-    available[0];
-  const modelName = preferred.name;
-
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }] }],
-      generationConfig: { responseMimeType: "application/json" }
-    })
-  });
-  if(!res.ok){
+  const candidates = [
+    "models/gemini-3.5-flash-lite",
+    "models/gemini-3.5-flash",
+    "models/gemini-3.0-flash",
+    "models/gemini-2.0-flash"
+  ];
+  let lastErr = "";
+  for(const modelName of candidates){
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      })
+    });
+    if(res.ok){
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      return { parsed: JSON.parse(raw), modelName: modelName.replace("models/","") };
+    }
     const errBody = await res.json().catch(()=>({}));
-    throw new Error(res.status + " (" + modelName + "): " + (errBody?.error?.message || ""));
+    lastErr = res.status + " (" + modelName + "): " + (errBody?.error?.message || "");
+    if(res.status !== 404) throw new Error(lastErr);
   }
-  const data = await res.json();
-  const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-  return { parsed: JSON.parse(raw), modelName: modelName.replace("models/","") };
+  throw new Error(lastErr);
 }
 
 // Leitura automática de PDF/Foto em Tarefas e Roteiro
@@ -438,7 +439,7 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
   }
 }
 
-// Leitura automática de Cupom Fiscal / Recibo / Voucher na aba Custos
+// Leitura automática de Cupom Fiscal / Recibo na aba Custos
 async function readReceiptWithAI(file){
   const key = localStorage.getItem("gemini_api_key") || "";
   if(!key){
@@ -450,7 +451,7 @@ async function readReceiptWithAI(file){
     const prompt = `Você é um assistente financeiro de viagem na Europa.
 Leia este cupom fiscal, recibo ou voucher e responda APENAS em JSON válido (sem markdown):
 {
-  "desc": "Nome curto do estabelecimento ou despesa (ex.: Trattoria Da Enzo, Bilhete Trem Italo)",
+  "desc": "Nome curto do estabelecimento ou despesa",
   "val": 0.00,
   "cur": "EUR ou BRL",
   "cat": "Escolha exatamente uma: Alimentação, Transporte, Ingressos, Hospedagem, Voos e trens, Compras, Extras",
@@ -479,10 +480,7 @@ onSnapshot(tripRef, (snap) => {
     const existingIds = new Set(tList.map(x => x.id));
     let added = false;
     for(const seed of SEED_TASKS){
-      if(!existingIds.has(seed.id)){
-        tList.push(seed);
-        added = true;
-      }
+      if(!existingIds.has(seed.id)){ tList.push(seed); added = true; }
     }
     state.tasksList = tList;
     state.days = Array.isArray(d.days) && d.days.length ? d.days : SEED_DAYS;
@@ -490,7 +488,8 @@ onSnapshot(tripRef, (snap) => {
     state.checks = d.checks || {};
     state.dayMeta = d.dayMeta || {};
     state.hotels = d.hotels || {};
-    state.budget = d.budget || { eur: 0, brl: 0 };
+    state.budget = d.budget || { brl: 0, rate: 6.30 };
+    if(!state.budget.rate) state.budget.rate = 6.30;
     state.expenses = Array.isArray(d.expenses) ? d.expenses : [];
     if(added) saveState({ tasksList: tList });
   } else { saveState(state); }
@@ -499,12 +498,22 @@ onSnapshot(tripRef, (snap) => {
   render();
 }, () => { $("#st").textContent = "Erro de conexão"; });
 
+function calcTotals(){
+  const rate = getRate();
+  const budBrl = Number(state.budget.brl || 0);
+  const budEur = budBrl / rate;
+  const spentBrl = state.expenses.reduce((sum, e) => {
+    const v = Number(e.val || 0);
+    return sum + (e.cur === "EUR" ? v * rate : v);
+  }, 0);
+  const spentEur = spentBrl / rate;
+  return { rate, budBrl, budEur, spentBrl, spentEur, remBrl: budBrl - spentBrl, remEur: budEur - spentEur };
+}
+
 function render(){
   const rk = state.days.reduce((n,d)=>n+d.items.length,0);
   const rd = Object.values(state.checks).filter(Boolean).length;
   const dn = state.tasksList.filter(t => (state.taskData[t.id]||{}).done).length;
-  const spentEur = state.expenses.filter(e=>e.cur==="EUR").reduce((s,e)=>s+Number(e.val||0),0);
-  const spentBrl = state.expenses.filter(e=>e.cur==="BRL").reduce((s,e)=>s+Number(e.val||0),0);
 
   if(tab==="t"){
     const pct = state.tasksList.length ? Math.round(dn/state.tasksList.length*100) : 0;
@@ -515,10 +524,10 @@ function render(){
     $("#sum").textContent = `${rd} de ${rk} itens do roteiro feitos`;
     $("#pct").textContent = pct + "%"; $("#pb").style.width = pct + "%";
   } else {
-    const bEur = Number(state.budget.eur||0);
-    const pct = bEur>0 ? Math.min(100, Math.round(spentEur/bEur*100)) : 0;
-    $("#sum").textContent = `Gasto: ${money(spentEur,"EUR")} · ${money(spentBrl,"BRL")}`;
-    $("#pct").textContent = bEur>0 ? pct + "%" : "—"; $("#pb").style.width = pct + "%";
+    const t = calcTotals();
+    const pct = t.budBrl > 0 ? Math.min(100, Math.round(t.spentBrl/t.budBrl*100)) : 0;
+    $("#sum").textContent = `Gasto: ${money(t.spentBrl,"BRL")} (${money(t.spentEur,"EUR")})`;
+    $("#pct").textContent = t.budBrl > 0 ? pct + "%" : "—"; $("#pb").style.width = pct + "%";
   }
 
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v===tab));
@@ -649,30 +658,32 @@ function renderDays(){
 }
 
 function renderCosts(){
-  const bEur = Number(state.budget.eur||0);
-  const bBrl = Number(state.budget.brl||0);
-  const sEur = state.expenses.filter(e=>e.cur==="EUR").reduce((s,e)=>s+Number(e.val||0),0);
-  const sBrl = state.expenses.filter(e=>e.cur==="BRL").reduce((s,e)=>s+Number(e.val||0),0);
-  const rEur = bEur - sEur;
-  const rBrl = bBrl - sBrl;
-
+  const t = calcTotals();
   return `
   <div class="stat-grid">
-    <div class="stat"><small>Orçamento €</small><b>${money(bEur,"EUR")}</b></div>
-    <div class="stat"><small>Gasto €</small><b>${money(sEur,"EUR")}</b></div>
-    <div class="stat ${rEur<0?"over":"ok"}"><small>Resta €</small><b>${money(rEur,"EUR")}</b></div>
-  </div>
-  <div class="stat-grid">
-    <div class="stat"><small>Orçamento R$</small><b>${money(bBrl,"BRL")}</b></div>
-    <div class="stat"><small>Gasto R$</small><b>${money(sBrl,"BRL")}</b></div>
-    <div class="stat ${rBrl<0?"over":"ok"}"><small>Resta R$</small><b>${money(rBrl,"BRL")}</b></div>
+    <div class="stat">
+      <small>Orçamento</small>
+      <b>${money(t.budBrl,"BRL")}</b>
+      <span class="sub">≈ ${money(t.budEur,"EUR")}</span>
+    </div>
+    <div class="stat">
+      <small>Já gasto</small>
+      <b>${money(t.spentBrl,"BRL")}</b>
+      <span class="sub">≈ ${money(t.spentEur,"EUR")}</span>
+    </div>
+    <div class="stat ${t.remBrl<0?"over":"ok"}">
+      <small>Disponível</small>
+      <b>${money(t.remBrl,"BRL")}</b>
+      <span class="sub">≈ ${money(t.remEur,"EUR")}</span>
+    </div>
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 8px;font-size:15px;color:var(--ac2)">🎯 Definir orçamento total</h3>
-    <div class="g">
-      <label>Meta em Euros (€)<input type="number" step="0.01" data-bud="eur" value="${bEur||""}" placeholder="Ex.: 3500"></label>
-      <label>Meta em Reais (R$)<input type="number" step="0.01" data-bud="brl" value="${bBrl||""}" placeholder="Ex.: 15000"></label>
+    <h3 style="margin:0 0 8px;font-size:15px;color:var(--ac2)">🎯 Orçamento unificado & Cotação</h3>
+    <div class="g3">
+      <label>Orçamento (R$)<input type="number" step="0.01" data-bud="brl" value="${t.budBrl||""}" placeholder="Ex.: 23000"></label>
+      <label>Orçamento (€)<input type="number" step="0.01" data-bud="eur" value="${t.budBrl?t.budEur.toFixed(2):""}" placeholder="Automático"></label>
+      <label>Cotação € → R$<input type="number" step="0.01" data-bud="rate" value="${t.rate.toFixed(2)}" placeholder="Ex.: 6.30"></label>
     </div>
   </div>
 
@@ -700,16 +711,21 @@ function renderCosts(){
 
   <div class="card">
     <h3 style="margin:0 0 6px;font-size:15px;color:var(--ac2)">🧾 Despesas lançadas (${state.expenses.length})</h3>
-    ${state.expenses.length ? state.expenses.map((e,i) => `
-      <div class="exp-row">
+    ${state.expenses.length ? state.expenses.map((e,i) => {
+      const v = Number(e.val||0);
+      const eq = e.cur==="EUR" ? money(v*t.rate,"BRL") : money(v/t.rate,"EUR");
+      return `<div class="exp-row">
         <div class="exp-info">
           <b>${esc(e.desc)}</b>
           <small>${esc(e.cat)} · ${esc(e.city)} · ${esc(e.who)} · ${fd(e.date)}</small>
         </div>
-        <div class="exp-val">${money(e.val, e.cur)}</div>
+        <div class="exp-val-box">
+          <span class="exp-val">${money(v, e.cur)}</span>
+          <span class="exp-val-sub">≈ ${eq}</span>
+        </div>
         <button type="button" class="ex" data-a="del-exp" data-ei="${i}" title="Remover">×</button>
-      </div>
-    `).reverse().join("") : `<div style="color:var(--mut);font-size:13px;padding:6px 0">Nenhuma despesa lançada ainda.</div>`}
+      </div>`;
+    }).reverse().join("") : `<div style="color:var(--mut);font-size:13px;padding:6px 0">Nenhuma despesa lançada ainda.</div>`}
   </div>`;
 }
 
@@ -815,8 +831,16 @@ document.addEventListener("change", e => {
   }
   if(x.dataset.bud){
     const k = x.dataset.bud;
-    state.budget[k] = parseFloat(x.value) || 0;
-    saveState({ budget: { [k]: state.budget[k] } });
+    const val = parseFloat(x.value) || 0;
+    const rate = getRate();
+    if(k === "rate"){
+      state.budget.rate = val > 0 ? val : 6.30;
+    } else if(k === "brl"){
+      state.budget.brl = val;
+    } else if(k === "eur"){
+      state.budget.brl = val * rate;
+    }
+    saveState({ budget: { brl: state.budget.brl, rate: state.budget.rate } });
     render(); return;
   }
   if(x.dataset.rkf){
