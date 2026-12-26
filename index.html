@@ -52,8 +52,8 @@ h1{font-size:21px;margin:0;letter-spacing:-.02em;font-weight:800}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,#fff3d6,#ffd166);border-radius:999px;transition:width .3s ease}
 
 main{max-width:740px;margin:0 auto;padding:12px 12px 70px}
-.tabs{display:flex;gap:8px;background:var(--card);padding:5px;border-radius:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm);margin:4px 0 12px}
-.tabs button{flex:1;padding:10px;border:0;background:transparent;color:var(--mut);border-radius:10px;font:inherit;font-weight:700;cursor:pointer;transition:all .18s ease}
+.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm);margin:4px 0 12px}
+.tabs button{flex:1;padding:9px 6px;border:0;background:transparent;color:var(--mut);border-radius:10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .18s ease}
 .tabs .on{background:linear-gradient(135deg,var(--ac2),#27649e);color:#fff;box-shadow:0 3px 10px rgba(30,77,123,.28)}
 
 .fl{display:flex;gap:6px;margin:0 0 10px}
@@ -65,10 +65,11 @@ main{max-width:740px;margin:0 auto;padding:12px 12px 70px}
 h2{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ac2);margin:18px 2px 8px}
 h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
 
-.task,.day{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:8px 0;padding:12px 13px;box-shadow:var(--shadow-sm)}
+.task,.day,.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:8px 0;padding:12px 13px;box-shadow:var(--shadow-sm)}
 .task{border-left:4px solid var(--ac)}
 .task.done{border-left-color:var(--olive);opacity:.88}
 .day{border-left:4px solid var(--ac2)}
+.card{border-left:4px solid var(--gold)}
 
 .hd{display:flex;gap:10px;align-items:flex-start}
 .hd input,.rk-chk{width:21px;height:21px;accent-color:var(--olive);flex:none;margin-top:2px;cursor:pointer}
@@ -82,7 +83,7 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .det{margin-top:11px;display:grid;gap:9px;border-top:1px dashed var(--bd);padding-top:11px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}
-input[type=text],input[type=date],input[type=time],input[type=url],input[type=password],select,textarea{
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=url],input[type=password],select,textarea{
   font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);width:100%;
 }
 textarea{resize:vertical;line-height:1.45}
@@ -93,12 +94,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
   padding:9px 12px;border-radius:10px;border:1.5px dashed var(--ac2);
   background:rgba(30,77,123,.06);color:var(--ac2);font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;
 }
-.up-auto.busy{opacity:.65;pointer-events:none}
 
-.row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:2px}
-.btn-sm{padding:7px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:2px;flex-wrap:wrap}
+.btn-sm{padding:7px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .btn-del{color:var(--err);border-color:rgba(180,35,24,.35);background:rgba(180,35,24,.04)}
 .btn-pri{background:linear-gradient(135deg,var(--ac),var(--gold));color:#fff;border:0}
+.btn-map{background:rgba(47,111,78,.1);color:var(--olive);border-color:rgba(47,111,78,.3);font-weight:700}
 
 .links-box{display:grid;gap:7px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -122,6 +123,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 .rk-tip-box{font-size:13px;line-height:1.45;color:var(--tx);background:rgba(217,138,43,.09);border-left:3px solid var(--gold);padding:8px 10px;border-radius:8px;white-space:pre-line}
 .rk-add{display:flex;gap:6px;margin-top:10px}
 .rk-add input{flex:1;padding:7px 10px;font-size:13.5px}
+
+.map-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat small{display:block;font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stat b{display:block;font-size:15px;margin-top:3px;color:var(--tx)}
+.stat.ok b{color:var(--olive)}
+.stat.over b{color:var(--err)}
+.exp-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--bd)}
+.exp-row:last-child{border-bottom:0}
+.exp-info{min-width:0;flex:1}
+.exp-info b{display:block;font-size:14px}
+.exp-info small{color:var(--mut);font-size:12px}
+.exp-val{font-weight:800;font-size:14px;white-space:nowrap;color:var(--ac)}
+.hotels-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 13px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.hotels-box summary{font-weight:800;font-size:13.5px;color:var(--ac2);cursor:pointer;list-style:none}
+.hotels-box .g{margin-top:8px}
 
 #msg{color:var(--ac);font-weight:700;text-align:center;font-size:12.5px;min-height:18px;margin:2px 0 4px}
 .modal-bg{position:fixed;inset:0;background:rgba(22,16,12,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -154,7 +172,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 <main>
   <div class="tabs">
     <button type="button" data-a="tab" data-v="t">✓ Tarefas</button>
-    <button type="button" data-a="tab" data-v="r">🗺️ Roteiro & Guia</button>
+    <button type="button" data-a="tab" data-v="r">🗺️ Roteiro</button>
+    <button type="button" data-a="tab" data-v="c">€ Custos</button>
   </div>
   <div class="fl" id="fl">
     <button type="button" data-a="flt" data-v="p">Pendentes</button>
@@ -188,9 +207,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 
 <div class="modal-bg" id="cfgModal">
   <div class="modal">
-    <h3>⚙️ Leitura automática de vouchers (IA)</h3>
+    <h3>⚙️ Leitura automática (IA)</h3>
     <p style="margin:0;font-size:13px;color:var(--mut)">Cole sua chave gratuita do Google AI Studio (aistudio.google.com/apikey). Ela fica salva apenas neste celular.</p>
-    <label>Gemini API Key<input type="password" id="cfgKey" placeholder="AIza..."></label>
+    <label>Gemini API Key<input type="password" id="cfgKey" placeholder="AQ... ou AIza..."></label>
     <div class="row-actions">
       <button type="button" class="btn-sm" id="cfgCancel">Fechar</button>
       <button type="button" class="btn-sm btn-pri" id="cfgSave">Salvar chave</button>
@@ -224,6 +243,7 @@ const DEFAULT_TIPS = {
   "d4_0": "🚄 Trem Roma Termini → Florença (SMN):\n• Veja o 'Binario' (plataforma) no painel 'Partenze' 15 min antes.\n• QR Code direto no app Trenitalia/Italo — não precisa imprimir."
 };
 
+// Todas as 49 tarefas
 const SEED_TASKS = [
   {id:"t1",c:"Jogo",t:"Confirmar o horário de Milan x Juventus",w:"31/01 · 2 noites em Milão",u:"acmilan.com"},
   {id:"t2",c:"Jogo",t:"Comprar 2 ingressos do San Siro",w:"31/01 · meta de R$ 700 por pessoa",u:"acmilan.com"},
@@ -253,56 +273,138 @@ const SEED_TASKS = [
   {id:"t26",c:"Ingressos e tours",t:"Museu do Prado",w:"05/02 · 10h30",u:"museodelprado.es"},
   {id:"t27",c:"Ingressos e tours",t:"Palácio Real",w:"05/02 · 14h30",u:"patrimonionacional.es"},
   {id:"t28",c:"Ingressos e tours",t:"Toledo: Catedral Primada e Alcázar",w:"06/02 · 10h00–15h30",u:""},
-  {id:"t29",c:"Ingressos e tours",t:"Tour do Santiago Bernabéu",w:"07/02 · 15h30",u:"realmadrid.com"}
+  {id:"t29",c:"Ingressos e tours",t:"Tour do Santiago Bernabéu",w:"07/02 · 15h30",u:"realmadrid.com"},
+  {id:"t30",c:"Documentos e extras",t:"Conferir ETIAS e regras de entrada",w:"Antes de embarcar",u:"travel-europe.europa.eu/pt/etias"},
+  {id:"t31",c:"Documentos e extras",t:"Conferir a validade dos passaportes",w:"Dos dois",u:""},
+  {id:"t32",c:"Documentos e extras",t:"Seguro-viagem",w:"Para os dois",u:""},
+  {id:"t33",c:"Documentos e extras",t:"eSIM ou chip internacional",w:"Antes da viagem",u:""},
+  {id:"t34",c:"Documentos e extras",t:"Cartão e câmbio (euros)",w:"Antes da viagem",u:""},
+  {id:"t35",c:"Bagagem e preparação",t:"Roupas de frio",w:"Casaco, camadas térmicas, luvas, touca e meias · 0–10 °C",u:""},
+  {id:"t36",c:"Bagagem e preparação",t:"Roupa e tênis de corrida para o frio",w:"Para as 7 corridas",u:""},
+  {id:"t37",c:"Bagagem e preparação",t:"Bolsa ou pochete antifurto",w:"Pontos turísticos e metrô lotado",u:""},
+  {id:"t38",c:"Bagagem e preparação",t:"Doleira",w:"Passaporte e cartão reserva",u:""},
+  {id:"t39",c:"Bagagem e preparação",t:"Adaptador de tomada",w:"Conferir o plugue da Itália e da Espanha",u:""},
+  {id:"t40",c:"Bagagem e preparação",t:"Carregador portátil",w:"Dentro das regras da bagagem de cabine",u:""},
+  {id:"t41",c:"Bagagem e preparação",t:"Medicamentos pessoais e receitas",w:"Na bagagem de cabine, com receita se necessário",u:""},
+  {id:"t42",c:"Bagagem e preparação",t:"Conferir peso e medidas da mala de cabine",w:"Limite de cada companhia (Madrid–Roma e Milão–Barcelona)",u:""},
+  {id:"t43",c:"Bagagem e preparação",t:"Check-in online dos voos",w:"24–48h antes de cada voo",u:""},
+  {id:"t44",c:"Offline e segurança",t:"Salvar o PDF do roteiro no celular e enviar para a Brena",w:"Para abrir sem internet",u:""},
+  {id:"t45",c:"Offline e segurança",t:"Pasta offline de vouchers e ingressos",w:"Cópia de cada voucher no celular",u:""},
+  {id:"t46",c:"Offline e segurança",t:"Baixar mapas offline das 5 cidades",w:"Google Maps, com Wi-Fi",u:""},
+  {id:"t47",c:"Offline e segurança",t:"Cópia digital de passaportes e seguro",w:"Salvar no celular e na nuvem",u:""},
+  {id:"t48",c:"Offline e segurança",t:"Avisar o banco e conferir limites do cartão",w:"Evita bloqueio no exterior",u:""},
+  {id:"t49",c:"Offline e segurança",t:"Imprimir voo de volta e hotéis principais",w:"Opcional, como reserva se o celular falhar",u:""}
 ];
 
 const SEED_DAYS = [
-  {id:"d0",d:"24/01 dom",s:"Madrid → Roma",items:["06h05 Chegada em Madrid; voo para Roma depois das 11h","15h00 Check-in + volta leve: Trevi, Pantheon e Piazza Navona"]},
-  {id:"d1",d:"25/01 seg",s:"Roma antiga + Eixo Sul",items:["🏃 07h30 Corrida 10 km: Via Appia Antica","08h45 Banho e troca de roupa","09h45 Coliseu, Fórum e Palatino","14h00 Basílica de San Clemente","15h30 Campidoglio e Piazza Venezia","17h00 Aventino: Giardino degli Aranci + fechadura","20h00 Jantar romano em Testaccio"]},
-  {id:"d2",d:"26/01 ter",s:"Vaticano",items:["08h30 Museus do Vaticano e Capela Sistina","14h00 Basílica de São Pedro","16h30 Castel Sant’Angelo"]},
-  {id:"d3",d:"27/01 qua",s:"Roma clássica + Coppedè",items:["🏃 07h30 Corrida 10 km: Villa Borghese","08h45 Banho e troca de roupa","11h00 Galleria Borghese","13h15 Quartiere Coppedè","15h00 Piazza di Spagna e Campo de’ Fiori","19h30 Trastevere (jantar)"]},
-  {id:"d4",d:"28/01 qui",s:"Roma → Florença + Oltrarno",items:["09h30 Trem Termini → Firenze S. M. Novella","13h30 Duomo, Signoria e Ponte Vecchio","15h00 Oltrarno: ateliês","16h15 Piazzale Michelangelo","19h30 Santo Spirito / San Frediano"]},
-  {id:"d5",d:"29/01 sex",s:"Florença + Siena / Lucca",items:["🏃 07h15 Corrida 8–10 km: Arno e Cascine","09h30 Bate-volta Siena (ou Lucca)","16h30 Galleria dell’Accademia (David)","19h30 Bistecca alla fiorentina"]},
-  {id:"d6",d:"30/01 sáb",s:"Florença → Milão",items:["09h30 Trem para Milano Centrale","14h00 Duomo e Galleria Vittorio Emanuele II","16h00 Castelo Sforzesco e Parco Sempione","19h00 Navigli"]},
-  {id:"d7",d:"31/01 dom",s:"Milão: Lincoln + Jogo",items:["🏃 08h00 Corrida 8–10 km: Naviglio Martesana","11h00 Via Abramo Lincoln","Tarde/Noite: Milan x Juventus no San Siro"]},
-  {id:"d8",d:"01/02 seg",s:"Milão → Barcelona",items:["Manhã: Voo Milão → Barcelona + check-in","15h00 Park Güell","17h00 Turó de la Rovira","19h00 Gràcia"]},
-  {id:"d9",d:"02/02 ter",s:"Barcelona: Orla + Camp Nou",items:["🏃 08h00 Corrida 10 km: Barceloneta","12h30 Tour do Spotify Camp Nou","16h00 Mercat de Sant Antoni","19h30 Tapas em Poble-sec"]},
-  {id:"d10",d:"03/02 qua",s:"Barcelona: Sagrada + Bairros",items:["09h30 Sagrada Família","14h30 El Born, La Ribera e Bairro Gótico"]},
-  {id:"d11",d:"04/02 qui",s:"Barcelona → Madrid",items:["10h00 Trem Sants → Atocha","15h00 Gran Vía, Sol e Plaza Mayor","19h30 Chamberí"]},
-  {id:"d12",d:"05/02 sex",s:"Madrid: Retiro + Prado",items:["🏃 08h00 Corrida 10 km: Parque del Retiro","10h30 Museu do Prado","15h00 Palácio Real e Templo de Debod","19h30 Tapas em La Latina"]},
-  {id:"d13",d:"06/02 sáb",s:"Toledo + Lavapiés",items:["08h45 Trem Atocha → Toledo","10h00 Catedral e Alcázar","18h30 Trem de volta"]},
-  {id:"d14",d:"07/02 dom",s:"Madrid Local + Bernabéu",items:["09h30 El Rastro","15h30 Tour do Santiago Bernabéu","19h30 Jantar de despedida"]},
-  {id:"d15",d:"08/02 seg",s:"Volta ao Brasil",items:["08h30 Saída para o aeroporto; voo 12h00"]}
+  {id:"d0",d:"24/01 dom",s:"Madrid → Roma",city:"Roma",items:["06h05 Chegada em Madrid; voo para Roma depois das 11h","15h00 Check-in + volta leve: Trevi, Pantheon e Piazza Navona"]},
+  {id:"d1",d:"25/01 seg",s:"Roma antiga + Eixo Sul",city:"Roma",items:["🏃 07h30 Corrida 10 km: Via Appia Antica","08h45 Banho e troca de roupa","09h45 Coliseu, Fórum e Palatino","14h00 Basílica de San Clemente","15h30 Campidoglio e Piazza Venezia","17h00 Aventino: Giardino degli Aranci + fechadura","20h00 Jantar romano em Testaccio"]},
+  {id:"d2",d:"26/01 ter",s:"Vaticano",city:"Roma",items:["08h30 Museus do Vaticano e Capela Sistina","14h00 Basílica de São Pedro","16h30 Castel Sant’Angelo"]},
+  {id:"d3",d:"27/01 qua",s:"Roma clássica + Coppedè",city:"Roma",items:["🏃 07h30 Corrida 10 km: Villa Borghese","08h45 Banho e troca de roupa","11h00 Galleria Borghese","13h15 Quartiere Coppedè","15h00 Piazza di Spagna e Campo de’ Fiori","19h30 Trastevere (jantar)"]},
+  {id:"d4",d:"28/01 qui",s:"Roma → Florença + Oltrarno",city:"Florença",items:["09h30 Trem Termini → Firenze S. M. Novella","13h30 Duomo, Signoria e Ponte Vecchio","15h00 Oltrarno: ateliês","16h15 Piazzale Michelangelo","19h30 Santo Spirito / San Frediano"]},
+  {id:"d5",d:"29/01 sex",s:"Florença + Siena / Lucca",city:"Florença",items:["🏃 07h15 Corrida 8–10 km: Arno e Cascine","09h30 Bate-volta Siena (ou Lucca)","16h30 Galleria dell’Accademia (David)","19h30 Bistecca alla fiorentina"]},
+  {id:"d6",d:"30/01 sáb",s:"Florença → Milão",city:"Milão",items:["09h30 Trem para Milano Centrale","14h00 Duomo e Galleria Vittorio Emanuele II","16h00 Castelo Sforzesco e Parco Sempione","19h00 Navigli"]},
+  {id:"d7",d:"31/01 dom",s:"Milão: Lincoln + Jogo",city:"Milão",items:["🏃 08h00 Corrida 8–10 km: Naviglio Martesana","11h00 Via Abramo Lincoln","Tarde/Noite: Milan x Juventus no San Siro"]},
+  {id:"d8",d:"01/02 seg",s:"Milão → Barcelona",city:"Barcelona",items:["Manhã: Voo Milão → Barcelona + check-in","15h00 Park Güell","17h00 Turó de la Rovira","19h00 Gràcia"]},
+  {id:"d9",d:"02/02 ter",s:"Barcelona: Orla + Camp Nou",city:"Barcelona",items:["🏃 08h00 Corrida 10 km: Barceloneta","12h30 Tour do Spotify Camp Nou","16h00 Mercat de Sant Antoni","19h30 Tapas em Poble-sec"]},
+  {id:"d10",d:"03/02 qua",s:"Barcelona: Sagrada + Bairros",city:"Barcelona",items:["09h30 Sagrada Família","14h30 El Born, La Ribera e Bairro Gótico"]},
+  {id:"d11",d:"04/02 qui",s:"Barcelona → Madrid",city:"Madrid",items:["10h00 Trem Sants → Atocha","15h00 Gran Vía, Sol e Plaza Mayor","19h30 Chamberí"]},
+  {id:"d12",d:"05/02 sex",s:"Madrid: Retiro + Prado",city:"Madrid",items:["🏃 08h00 Corrida 10 km: Parque del Retiro","10h30 Museu do Prado","15h00 Palácio Real e Templo de Debod","19h30 Tapas em La Latina"]},
+  {id:"d13",d:"06/02 sáb",s:"Toledo + Lavapiés",city:"Madrid",items:["08h45 Trem Atocha → Toledo","10h00 Catedral e Alcázar","18h30 Trem de volta"]},
+  {id:"d14",d:"07/02 dom",s:"Madrid Local + Bernabéu",city:"Madrid",items:["09h30 El Rastro","15h30 Tour do Santiago Bernabéu","19h30 Jantar de despedida"]},
+  {id:"d15",d:"08/02 seg",s:"Volta ao Brasil",city:"Madrid",items:["08h30 Saída para o aeroporto; voo 12h00"]}
 ];
 
-let state = { tasksList: SEED_TASKS, days: SEED_DAYS, taskData: {}, checks: {}, dayMeta: {} };
+const CITIES = ["Roma","Florença","Milão","Barcelona","Madrid"];
+const EXP_CATS = ["Alimentação","Transporte","Ingressos","Hospedagem","Voos e trens","Compras","Extras"];
+let state = {
+  tasksList: SEED_TASKS, days: SEED_DAYS, taskData: {}, checks: {}, dayMeta: {},
+  hotels: {}, budget: { eur: 0, brl: 0 }, expenses: []
+};
 let tab = "t", flt = "p", openT = new Set(), openR = new Set(), mt = 0, editingId = null;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const link = u => /^[\w.-]+(\/[\S]*)?$/.test(u||"") ? '<a href="https://'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>' : esc(u||"");
 const fd = d => d ? d.slice(8,10)+"/"+d.slice(5,7) : "";
-const say = t => { $("#msg").textContent = t; clearTimeout(mt); if(t) mt = setTimeout(()=> $("#msg").textContent="", 4500); };
+const money = (v, cur) => (cur==="BRL" ? "R$ " : "€ ") + Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const say = t => { $("#msg").textContent = t; clearTimeout(mt); if(t) mt = setTimeout(()=> $("#msg").textContent="", 5000); };
 
+function inferCity(d){
+  if(d.city) return d.city;
+  const s = (d.s||"").toLowerCase();
+  if(s.includes("madrid") && !s.includes("→ roma")) return "Madrid";
+  if(s.includes("barcelona") && !s.includes("→ madrid")) return "Barcelona";
+  if(s.includes("milão") && !s.includes("→ barcelona")) return "Milão";
+  if(s.includes("florença") && !s.includes("→ milão")) return "Florença";
+  return "Roma";
+}
+function cleanDest(itemText, city){
+  const t = String(itemText||"").replace(/^[^\p{L}\p{N}]+/u,"").replace(/^\d{1,2}h\d{2}\s*/i,"").trim();
+  return `${t}, ${city}`;
+}
+function mapsUrl(origin, dest){
+  const base = "https://www.google.com/maps/dir/?api=1&travelmode=transit";
+  const o = origin ? `&origin=${encodeURIComponent(origin)}` : "";
+  return `${base}${o}&destination=${encodeURIComponent(dest)}`;
+}
 async function saveState(patch){
   try{ await setDoc(tripRef, patch, { merge: true }); say("Sincronizado ✔"); }
   catch(e){ say("Erro ao salvar no Firebase."); console.error(e); }
 }
 
-// Leitura automática de PDF/Foto com Gemini
+// Helper unificado para chamar o melhor modelo de visão/texto disponível na chave
+async function callGeminiWithFile(key, file, prompt){
+  const base64 = await new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(",")[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+  const mime = file.type || "application/pdf";
+  const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+  const listData = await listRes.json().catch(()=>({}));
+  if(!listRes.ok) throw new Error("Lista " + listRes.status + ": " + (listData?.error?.message || ""));
+  const available = (listData.models || []).filter(m =>
+    (m.supportedGenerationMethods || []).includes("generateContent") &&
+    /gemini/i.test(m.name) &&
+    !/tts|audio|embedding|imagen|veo|live/i.test(m.name)
+  );
+  if(!available.length) throw new Error("Nenhum modelo de visão disponível para essa chave.");
+  const preferred =
+    available.find(m => /models\/gemini-2\.5-flash$/i.test(m.name)) ||
+    available.find(m => /models\/gemini-2\.0-flash$/i.test(m.name)) ||
+    available.find(m => /flash/i.test(m.name)) ||
+    available[0];
+  const modelName = preferred.name;
+
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }] }],
+      generationConfig: { responseMimeType: "application/json" }
+    })
+  });
+  if(!res.ok){
+    const errBody = await res.json().catch(()=>({}));
+    throw new Error(res.status + " (" + modelName + "): " + (errBody?.error?.message || ""));
+  }
+  const data = await res.json();
+  const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+  return { parsed: JSON.parse(raw), modelName: modelName.replace("models/","") };
+}
+
+// Leitura automática de PDF/Foto em Tarefas e Roteiro
 async function readVoucherWithAI(file, scope, id){
   const key = localStorage.getItem("gemini_api_key") || "";
   if(!key){
     $("#cfgModal").classList.add("open");
-    return say("Cole sua chave gratuita do Gemini em ⚙️ IA para ativar a leitura automática.");
+    return say("Cole sua chave do Gemini em ⚙️ IA para ativar a leitura automática.");
   }
   say("✨ Lendo voucher automaticamente com IA…");
-  const reader = new FileReader();
-  reader.onload = async () => {
-    try{
-      const base64 = reader.result.split(",")[1];
-      const mime = file.type || "application/pdf";
-      const prompt = `Você é um assistente de viagem na Europa (Roma, Florença, Milão, Barcelona, Madrid).
+  try{
+    const prompt = `Você é um assistente de viagem na Europa (Roma, Florença, Milão, Barcelona, Madrid).
 Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (sem markdown), com estas chaves:
 {
   "date": "YYYY-MM-DD ou vazio",
@@ -311,71 +413,89 @@ Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (s
   "summary": "Resumo objetivo: companhia/hotel/local, número do voo/trem, localizador/código de reserva, check-in/out ou regras",
   "tips": "Dicas práticas de logística: qual transporte/trem pegar ao chegar, onde descer, como pagar (cartão Wise/aproximação), caminho até o próximo ponto"
 }`;
-     const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-      const listData = await listRes.json();
-      if(!listRes.ok) throw new Error("Lista " + listRes.status + ": " + (listData?.error?.message || ""));
-      const available = (listData.models || []).filter(m =>
-        (m.supportedGenerationMethods || []).includes("generateContent") &&
-        /flash|pro/i.test(m.name) && !/tts|audio|embedding|imagen/i.test(m.name)
-      );
-      if(!available.length) throw new Error("Nenhum modelo disponível para essa chave.");
-      const modelName = (available.find(m => /gemini-2\.5-flash$/i.test(m.name)) || available.find(m => /gemini-2\.0-flash$/i.test(m.name)) || available.find(m => !/tts|audio|embedding|imagen/i.test(m.name)) || available[0]).name;;
-
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }] }],
-          generationConfig: { responseMimeType: "application/json" }
-        })
-      });
-      if(!res.ok){
-        const errBody = await res.json().catch(()=>({}));
-        throw new Error(res.status + " (" + modelName + "): " + (errBody?.error?.message || ""));
-      }
-      const data = await res.json();
-      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-      const parsed = JSON.parse(raw);
-
-      const combinedNotes = [parsed.summary, parsed.tips ? "\n\n💡 Dicas:\n" + parsed.tips : ""].filter(Boolean).join("");
-      if(scope === "t"){
-        state.taskData[id] = state.taskData[id] || {};
-        const patch = {};
-        if(parsed.date) { state.taskData[id].bd = parsed.date; patch.bd = parsed.date; }
-        if(parsed.time) { state.taskData[id].bt = parsed.time; patch.bt = parsed.time; }
-        if(combinedNotes) { state.taskData[id].n = combinedNotes; patch.n = combinedNotes; }
-        await saveState({ taskData: { [id]: patch } });
-      } else {
-        state.dayMeta[id] = state.dayMeta[id] || {};
-        const patch = {};
-        if(parsed.gate) { state.dayMeta[id].gate = parsed.gate; patch.gate = parsed.gate; }
-        if(parsed.time) { state.dayMeta[id].time = parsed.time; patch.time = parsed.time; }
-        if(combinedNotes) { state.dayMeta[id].info = combinedNotes; patch.info = combinedNotes; }
-        await saveState({ dayMeta: { [id]: patch } });
-      }
-      render();
-      say("✨ Dados preenchidos automaticamente!");
-    }catch(err){
-      console.error(err);
-     say("Erro " + err.message);
+    const { parsed, modelName } = await callGeminiWithFile(key, file, prompt);
+    const combinedNotes = [parsed.summary, parsed.tips ? "\n\n💡 Dicas:\n" + parsed.tips : ""].filter(Boolean).join("");
+    if(scope === "t"){
+      state.taskData[id] = state.taskData[id] || {};
+      const patch = {};
+      if(parsed.date) { state.taskData[id].bd = parsed.date; patch.bd = parsed.date; }
+      if(parsed.time) { state.taskData[id].bt = parsed.time; patch.bt = parsed.time; }
+      if(combinedNotes) { state.taskData[id].n = combinedNotes; patch.n = combinedNotes; }
+      await saveState({ taskData: { [id]: patch } });
+    } else {
+      state.dayMeta[id] = state.dayMeta[id] || {};
+      const patch = {};
+      if(parsed.gate) { state.dayMeta[id].gate = parsed.gate; patch.gate = parsed.gate; }
+      if(parsed.time) { state.dayMeta[id].time = parsed.time; patch.time = parsed.time; }
+      if(combinedNotes) { state.dayMeta[id].info = combinedNotes; patch.info = combinedNotes; }
+      await saveState({ dayMeta: { [id]: patch } });
     }
-  };
-  reader.readAsDataURL(file);
+    render();
+    say("✨ Voucher preenchido (" + modelName + ")!");
+  }catch(err){
+    console.error(err);
+    say("Erro " + err.message);
+  }
 }
 
+// Leitura automática de Cupom Fiscal / Recibo / Voucher na aba Custos
+async function readReceiptWithAI(file){
+  const key = localStorage.getItem("gemini_api_key") || "";
+  if(!key){
+    $("#cfgModal").classList.add("open");
+    return say("Cole sua chave do Gemini em ⚙️ IA para ler cupons fiscais.");
+  }
+  say("✨ Lendo cupom / recibo com IA…");
+  try{
+    const prompt = `Você é um assistente financeiro de viagem na Europa.
+Leia este cupom fiscal, recibo ou voucher e responda APENAS em JSON válido (sem markdown):
+{
+  "desc": "Nome curto do estabelecimento ou despesa (ex.: Trattoria Da Enzo, Bilhete Trem Italo)",
+  "val": 0.00,
+  "cur": "EUR ou BRL",
+  "cat": "Escolha exatamente uma: Alimentação, Transporte, Ingressos, Hospedagem, Voos e trens, Compras, Extras",
+  "city": "Escolha exatamente uma: Roma, Florença, Milão, Barcelona, Madrid, Geral"
+}`;
+    const { parsed, modelName } = await callGeminiWithFile(key, file, prompt);
+    if(parsed.desc && $("#exDesc")) $("#exDesc").value = parsed.desc;
+    if(parsed.val != null && !isNaN(parseFloat(parsed.val)) && $("#exVal")) $("#exVal").value = parseFloat(parsed.val).toFixed(2);
+    if((parsed.cur==="EUR" || parsed.cur==="BRL") && $("#exCur")) $("#exCur").value = parsed.cur;
+    if(EXP_CATS.includes(parsed.cat) && $("#exCat")) $("#exCat").value = parsed.cat;
+    if([...CITIES,"Geral"].includes(parsed.city) && $("#exCity")) $("#exCity").value = parsed.city;
+    say("✨ Dados preenchidos (" + modelName + ")! Confira e toque em Salvar despesa.");
+  }catch(err){
+    console.error(err);
+    say("Erro " + err.message);
+  }
+}
+
+// Mesclagem automática: preserva checks, notas, links e adiciona as tarefas faltantes
 onSnapshot(tripRef, (snap) => {
   $("#st").textContent = "● Sincronizado";
   $("#st").classList.add("ok");
   if(snap.exists()){
     const d = snap.data();
-    state.tasksList = Array.isArray(d.tasksList) ? d.tasksList : SEED_TASKS;
-    state.days = Array.isArray(d.days) ? d.days : SEED_DAYS;
+    let tList = Array.isArray(d.tasksList) ? [...d.tasksList] : [];
+    const existingIds = new Set(tList.map(x => x.id));
+    let added = false;
+    for(const seed of SEED_TASKS){
+      if(!existingIds.has(seed.id)){
+        tList.push(seed);
+        added = true;
+      }
+    }
+    state.tasksList = tList;
+    state.days = Array.isArray(d.days) && d.days.length ? d.days : SEED_DAYS;
     state.taskData = d.taskData || {};
     state.checks = d.checks || {};
     state.dayMeta = d.dayMeta || {};
+    state.hotels = d.hotels || {};
+    state.budget = d.budget || { eur: 0, brl: 0 };
+    state.expenses = Array.isArray(d.expenses) ? d.expenses : [];
+    if(added) saveState({ tasksList: tList });
   } else { saveState(state); }
   const active = document.activeElement;
-  if(active && active.closest("#v") && /^(INPUT|TEXTAREA)$/.test(active.tagName) && active.type!=="checkbox" && active.type!=="file") return;
+  if(active && active.closest("#v") && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) && active.type!=="checkbox" && active.type!=="file") return;
   render();
 }, () => { $("#st").textContent = "Erro de conexão"; });
 
@@ -383,17 +503,29 @@ function render(){
   const rk = state.days.reduce((n,d)=>n+d.items.length,0);
   const rd = Object.values(state.checks).filter(Boolean).length;
   const dn = state.tasksList.filter(t => (state.taskData[t.id]||{}).done).length;
-  const tot = tab==="t" ? state.tasksList.length : rk;
-  const cur = tab==="t" ? dn : rd;
-  const pct = tot ? Math.round(cur/tot*100) : 0;
-  $("#sum").textContent = tab==="t" ? `${dn} de ${state.tasksList.length} tarefas feitas` : `${rd} de ${rk} itens do roteiro feitos`;
-  $("#pct").textContent = pct + "%";
-  $("#pb").style.width = pct + "%";
+  const spentEur = state.expenses.filter(e=>e.cur==="EUR").reduce((s,e)=>s+Number(e.val||0),0);
+  const spentBrl = state.expenses.filter(e=>e.cur==="BRL").reduce((s,e)=>s+Number(e.val||0),0);
+
+  if(tab==="t"){
+    const pct = state.tasksList.length ? Math.round(dn/state.tasksList.length*100) : 0;
+    $("#sum").textContent = `${dn} de ${state.tasksList.length} tarefas feitas`;
+    $("#pct").textContent = pct + "%"; $("#pb").style.width = pct + "%";
+  } else if(tab==="r"){
+    const pct = rk ? Math.round(rd/rk*100) : 0;
+    $("#sum").textContent = `${rd} de ${rk} itens do roteiro feitos`;
+    $("#pct").textContent = pct + "%"; $("#pb").style.width = pct + "%";
+  } else {
+    const bEur = Number(state.budget.eur||0);
+    const pct = bEur>0 ? Math.min(100, Math.round(spentEur/bEur*100)) : 0;
+    $("#sum").textContent = `Gasto: ${money(spentEur,"EUR")} · ${money(spentBrl,"BRL")}`;
+    $("#pct").textContent = bEur>0 ? pct + "%" : "—"; $("#pb").style.width = pct + "%";
+  }
+
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v===tab));
   document.querySelectorAll("#fl button").forEach(b => b.classList.toggle("on", b.dataset.v===flt));
   $("#fl").style.display = tab==="t" ? "flex" : "none";
   $("#btnNewTask").style.display = tab==="t" ? "block" : "none";
-  $("#v").innerHTML = tab==="t" ? renderTasks() : renderDays();
+  $("#v").innerHTML = tab==="t" ? renderTasks() : tab==="r" ? renderDays() : renderCosts();
 }
 
 function renderLinksSection(scope, id, linksArr, legacyUrl){
@@ -457,7 +589,17 @@ function renderTasks(){
 }
 
 function renderDays(){
-  return state.days.map((d,di) => `<div class="day" data-di="${di}">
+  const hotelsHtml = `<details class="hotels-box">
+    <summary>🏨 Meus Hotéis (base para o botão "Gerar rota") ▾</summary>
+    <div class="g">
+      ${CITIES.map(c => `<label>${c}<input type="text" data-hotel="${c}" placeholder="Endereço ou bairro em ${c}" value="${esc(state.hotels[c]||"")}"></label>`).join("")}
+    </div>
+  </details>`;
+
+  return hotelsHtml + state.days.map((d,di) => {
+    const city = inferCity(d);
+    const hotelAddr = state.hotels[city] || "";
+    return `<div class="day" data-di="${di}">
     <div class="day-hd"><h3>${esc(d.d)} · ${esc(d.s)}</h3></div>` +
     d.items.map((x,j) => {
       const k = d.id+"_"+j, on = !!state.checks[k], o = openR.has(k);
@@ -465,6 +607,7 @@ function renderDays(){
       const tipText = meta.info || DEFAULT_TIPS[k] || "";
       const lc = Array.isArray(meta.links) ? meta.links.length : 0;
       const hasInfo = !!(meta.info || DEFAULT_TIPS[k] || meta.gate);
+      const dest = cleanDest(x, city);
       return `<div class="rk-card">
         <div class="rk-top">
           <input type="checkbox" class="rk-chk" data-k="${k}" ${on?"checked":""}>
@@ -479,6 +622,10 @@ function renderDays(){
           <button type="button" class="ex" data-a="tog-r" data-k="${k}">${o?"▴":"▾"}</button>
         </div>
         ${o ? `<div class="rk-det">
+          <div class="map-bar">
+            <a class="btn-sm btn-map" href="${mapsUrl(hotelAddr, dest)}" target="_blank" rel="noopener">🚇 Rota do hotel (${esc(city)})</a>
+            <a class="btn-sm btn-map" href="${mapsUrl("", dest)}" target="_blank" rel="noopener">📍 Da minha localização</a>
+          </div>
           <label class="up-auto">📄 Enviar voucher (PDF/foto) — lê e preenche este passo
             <input type="file" data-a="ai-up" data-scope="r" data-id="${esc(k)}" accept="application/pdf,image/*" hidden>
           </label>
@@ -497,7 +644,73 @@ function renderDays(){
       </div>`;
     }).join("") +
     `<div class="rk-add"><input type="text" id="add_${di}" placeholder="＋ Adicionar passeio neste dia..."><button type="button" class="btn-sm btn-pri" data-a="add-rk" data-di="${di}">Add</button></div>
-  </div>`).join("");
+  </div>`;
+  }).join("");
+}
+
+function renderCosts(){
+  const bEur = Number(state.budget.eur||0);
+  const bBrl = Number(state.budget.brl||0);
+  const sEur = state.expenses.filter(e=>e.cur==="EUR").reduce((s,e)=>s+Number(e.val||0),0);
+  const sBrl = state.expenses.filter(e=>e.cur==="BRL").reduce((s,e)=>s+Number(e.val||0),0);
+  const rEur = bEur - sEur;
+  const rBrl = bBrl - sBrl;
+
+  return `
+  <div class="stat-grid">
+    <div class="stat"><small>Orçamento €</small><b>${money(bEur,"EUR")}</b></div>
+    <div class="stat"><small>Gasto €</small><b>${money(sEur,"EUR")}</b></div>
+    <div class="stat ${rEur<0?"over":"ok"}"><small>Resta €</small><b>${money(rEur,"EUR")}</b></div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat"><small>Orçamento R$</small><b>${money(bBrl,"BRL")}</b></div>
+    <div class="stat"><small>Gasto R$</small><b>${money(sBrl,"BRL")}</b></div>
+    <div class="stat ${rBrl<0?"over":"ok"}"><small>Resta R$</small><b>${money(rBrl,"BRL")}</b></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;font-size:15px;color:var(--ac2)">🎯 Definir orçamento total</h3>
+    <div class="g">
+      <label>Meta em Euros (€)<input type="number" step="0.01" data-bud="eur" value="${bEur||""}" placeholder="Ex.: 3500"></label>
+      <label>Meta em Reais (R$)<input type="number" step="0.01" data-bud="brl" value="${bBrl||""}" placeholder="Ex.: 15000"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;font-size:15px;color:var(--ac)">＋ Lançar despesa</h3>
+    <label class="up-auto" style="margin-bottom:10px">📷 Ler cupom fiscal / voucher (foto ou PDF) — preenche sozinho
+      <input type="file" data-a="ai-receipt" accept="application/pdf,image/*" hidden>
+    </label>
+    <div class="g">
+      <label>Descrição<input type="text" id="exDesc" placeholder="Ex.: Jantar Trastevere"></label>
+      <label>Valor<input type="number" step="0.01" id="exVal" placeholder="0.00"></label>
+    </div>
+    <div class="g" style="margin-top:8px">
+      <label>Moeda<select id="exCur"><option value="EUR">EUR (€)</option><option value="BRL">BRL (R$)</option></select></label>
+      <label>Categoria<select id="exCat">${EXP_CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+    </div>
+    <div class="g" style="margin-top:8px">
+      <label>Cidade<select id="exCity">${CITIES.map(c=>`<option>${c}</option>`).join("")}<option>Geral</option></select></label>
+      <label>Quem pagou<select id="exWho"><option>Saulo</option><option>Brena</option></select></label>
+    </div>
+    <div class="row-actions" style="margin-top:10px">
+      <button type="button" class="btn-sm btn-pri" data-a="add-exp">Salvar despesa</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px;font-size:15px;color:var(--ac2)">🧾 Despesas lançadas (${state.expenses.length})</h3>
+    ${state.expenses.length ? state.expenses.map((e,i) => `
+      <div class="exp-row">
+        <div class="exp-info">
+          <b>${esc(e.desc)}</b>
+          <small>${esc(e.cat)} · ${esc(e.city)} · ${esc(e.who)} · ${fd(e.date)}</small>
+        </div>
+        <div class="exp-val">${money(e.val, e.cur)}</div>
+        <button type="button" class="ex" data-a="del-exp" data-ei="${i}" title="Remover">×</button>
+      </div>
+    `).reverse().join("") : `<div style="color:var(--mut);font-size:13px;padding:6px 0">Nenhuma despesa lançada ainda.</div>`}
+  </div>`;
 }
 
 document.addEventListener("click", e => {
@@ -564,6 +777,22 @@ document.addEventListener("click", e => {
     if(confirm("Remover este item do roteiro?")){
       state.days[di].items.splice(ii, 1); saveState({ days: state.days }); render();
     }
+  } else if(a==="add-exp"){
+    const desc = ($("#exDesc").value||"").trim();
+    const val = parseFloat($("#exVal").value);
+    if(!desc || isNaN(val) || val<=0) return say("Preencha descrição e valor válido.");
+    const today = new Date().toISOString().slice(0,10);
+    state.expenses.push({
+      id: "e" + Date.now(), desc, val, cur: $("#exCur").value,
+      cat: $("#exCat").value, city: $("#exCity").value, who: $("#exWho").value, date: today
+    });
+    saveState({ expenses: state.expenses });
+    render();
+  } else if(a==="del-exp"){
+    const ei = +b.dataset.ei;
+    state.expenses.splice(ei, 1);
+    saveState({ expenses: state.expenses });
+    render();
   }
 });
 
@@ -572,15 +801,29 @@ document.addEventListener("change", e => {
   if(x.dataset.a === "ai-up"){
     const file = x.files && x.files[0];
     if(file) readVoucherWithAI(file, x.dataset.scope, x.dataset.id);
-    x.value = "";
-    return;
+    x.value = ""; return;
+  }
+  if(x.dataset.a === "ai-receipt"){
+    const file = x.files && x.files[0];
+    if(file) readReceiptWithAI(file);
+    x.value = ""; return;
+  }
+  if(x.dataset.hotel){
+    const c = x.dataset.hotel;
+    state.hotels[c] = x.value;
+    saveState({ hotels: { [c]: x.value } }); return;
+  }
+  if(x.dataset.bud){
+    const k = x.dataset.bud;
+    state.budget[k] = parseFloat(x.value) || 0;
+    saveState({ budget: { [k]: state.budget[k] } });
+    render(); return;
   }
   if(x.dataset.rkf){
     const k = x.dataset.k, f = x.dataset.rkf;
     state.dayMeta[k] = state.dayMeta[k] || {};
     state.dayMeta[k][f] = x.value;
-    saveState({ dayMeta: { [k]: { [f]: x.value } } });
-    return;
+    saveState({ dayMeta: { [k]: { [f]: x.value } } }); return;
   }
   if(x.dataset.k && x.type==="checkbox"){
     state.checks[x.dataset.k] = x.checked;
