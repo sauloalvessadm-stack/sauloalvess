@@ -248,6 +248,63 @@ const DEFAULT_TIPS = {
   "d4_0": "🚄 Trem Roma Termini → Florença (SMN):\n• Veja o 'Binario' (plataforma) no painel 'Partenze' 15 min antes.\n• QR Code direto no app Trenitalia/Italo — não precisa imprimir."
 };
 
+const DEST_MAP = {
+  "d0_0": "Aeroporto de Roma Fiumicino (FCO)",
+  "d0_1": "Fontana di Trevi, Roma",
+  "d1_0": "Via Appia Antica, Roma",
+  "d1_2": "Coliseu, Roma",
+  "d1_3": "Basilica di San Clemente, Roma",
+  "d1_4": "Piazza del Campidoglio, Roma",
+  "d1_5": "Giardino degli Aranci, Roma",
+  "d1_6": "Testaccio, Roma",
+  "d2_0": "Museus do Vaticano, Roma",
+  "d2_1": "Basilica di San Pietro, Vaticano",
+  "d2_2": "Castel Sant'Angelo, Roma",
+  "d3_0": "Villa Borghese, Roma",
+  "d3_2": "Galleria Borghese, Roma",
+  "d3_3": "Quartiere Coppedè, Roma",
+  "d3_4": "Piazza di Spagna, Roma",
+  "d3_5": "Trastevere, Roma",
+  "d4_0": "Stazione di Firenze Santa Maria Novella, Florença",
+  "d4_1": "Duomo di Firenze, Florença",
+  "d4_2": "Oltrarno, Florença",
+  "d4_3": "Piazzale Michelangelo, Florença",
+  "d4_4": "Piazza Santo Spirito, Florença",
+  "d5_0": "Parco delle Cascine, Florença",
+  "d5_1": "Piazza del Campo, Siena",
+  "d5_2": "Galleria dell'Accademia, Florença",
+  "d6_0": "Milano Centrale, Milão",
+  "d6_1": "Duomo di Milano, Milão",
+  "d6_2": "Castello Sforzesco, Milão",
+  "d6_3": "Navigli, Milão",
+  "d7_0": "Naviglio Martesana, Milão",
+  "d7_1": "Via Abramo Lincoln, Milão",
+  "d7_2": "Stadio San Siro, Milão",
+  "d8_0": "Aeroporto de Barcelona El Prat (BCN)",
+  "d8_1": "Park Güell, Barcelona",
+  "d8_2": "Bunkers del Carmel, Barcelona",
+  "d8_3": "Gràcia, Barcelona",
+  "d9_0": "Playa de la Barceloneta, Barcelona",
+  "d9_1": "Spotify Camp Nou, Barcelona",
+  "d9_2": "Mercat de Sant Antoni, Barcelona",
+  "d9_3": "Poble-sec, Barcelona",
+  "d10_0": "Sagrada Família, Barcelona",
+  "d10_1": "El Born, Barcelona",
+  "d11_0": "Estación de Madrid Puerta de Atocha, Madrid",
+  "d11_1": "Puerta del Sol, Madrid",
+  "d11_2": "Chamberí, Madrid",
+  "d12_0": "Parque del Retiro, Madrid",
+  "d12_1": "Museo del Prado, Madrid",
+  "d12_2": "Palacio Real de Madrid, Madrid",
+  "d12_3": "La Latina, Madrid",
+  "d13_0": "Estación de Toledo, Toledo",
+  "d13_1": "Catedral Primada de Toledo, Toledo",
+  "d13_2": "Estación de Toledo, Toledo",
+  "d14_0": "El Rastro, Madrid",
+  "d14_1": "Estadio Santiago Bernabéu, Madrid",
+  "d15_0": "Aeroporto Adolfo Suárez Madrid-Barajas (MAD)"
+};
+
 // Todas as 49 tarefas
 const SEED_TASKS = [
   {id:"t1",c:"Jogo",t:"Confirmar o horário de Milan x Juventus",w:"31/01 · 2 noites em Milão",u:"acmilan.com"},
@@ -345,8 +402,14 @@ function inferCity(d){
   if(s.includes("florença") && !s.includes("→ milão")) return "Florença";
   return "Roma";
 }
-function cleanDest(itemText, city){
-  const t = String(itemText||"").replace(/^[^\p{L}\p{N}]+/u,"").replace(/^\d{1,2}h\d{2}\s*/i,"").trim();
+function cleanDest(itemText, city, key){
+  if(key && DEST_MAP[key]) return DEST_MAP[key];
+  const t = String(itemText||"")
+    .replace(/^[^\p{L}\p{N}]+/u,"")
+    .replace(/^\d{1,2}h\d{2}\s*/i,"")
+    .replace(/^.*:\s*/,"")
+    .split(/[,+;|]/)[0]
+    .trim();
   return `${t}, ${city}`;
 }
 function mapsUrl(origin, dest){
@@ -616,7 +679,7 @@ function renderDays(){
       const tipText = meta.info || DEFAULT_TIPS[k] || "";
       const lc = Array.isArray(meta.links) ? meta.links.length : 0;
       const hasInfo = !!(meta.info || DEFAULT_TIPS[k] || meta.gate);
-      const dest = cleanDest(x, city);
+      const dest = cleanDest(x, city, k);
       return `<div class="rk-card">
         <div class="rk-top">
           <input type="checkbox" class="rk-chk" data-k="${k}" ${on?"checked":""}>
