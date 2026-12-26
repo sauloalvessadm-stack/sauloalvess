@@ -71,7 +71,7 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .day{border-left:4px solid var(--ac2)}
 .card{border-left:4px solid var(--gold)}
 
-.hd{display:flex;gap:10px;align-items:flex-start}
+.hd{display:flex;gap:8px;align-items:flex-start}
 .hd input,.rk-chk{width:21px;height:21px;accent-color:var(--olive);flex:none;margin-top:2px;cursor:pointer}
 .tt{flex:1;display:flex;flex-direction:column;gap:3px;cursor:pointer;min-width:0}
 .tt b{font-size:15px;font-weight:700}
@@ -79,7 +79,11 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .tt small a{color:var(--ac2);font-weight:600;text-decoration:none}
 .done .tt b{text-decoration:line-through;color:var(--mut)}
 .ok{color:var(--ok)!important;font-weight:600}
-.ex{border:0;background:rgba(111,98,89,.1);color:var(--mut);width:28px;height:28px;border-radius:8px;font-size:13px;cursor:pointer;flex:none}
+
+.mini-btns{display:flex;gap:3px;flex:none;align-items:center}
+.ex{border:0;background:rgba(111,98,89,.1);color:var(--mut);width:26px;height:26px;border-radius:7px;font-size:12px;cursor:pointer;flex:none;padding:0;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.ex:disabled{opacity:.3;cursor:default}
+
 .det{margin-top:11px;display:grid;gap:9px;border-top:1px dashed var(--bd);padding-top:11px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -116,18 +120,24 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 .day h3{margin:0;font-size:15.5px;font-weight:800;color:var(--ac2)}
 .rk-card{border-bottom:1px dashed var(--bd);padding:6px 0}
 .rk-card:last-of-type{border-bottom:0}
-.rk-top{display:flex;gap:8px;align-items:flex-start}
-.rk-text{flex:1;font-size:14.5px;cursor:pointer;line-height:1.4;padding-top:1px}
+.rk-top{display:flex;gap:7px;align-items:flex-start}
+.rk-text{flex:1;font-size:14.5px;cursor:pointer;line-height:1.4;padding-top:1px;min-width:0}
 .rk-text.d{text-decoration:line-through;color:var(--mut)}
 .rk-badges{display:flex;gap:6px;margin-top:3px;flex-wrap:wrap}
 .rk-badge{font-size:11px;font-weight:600;color:var(--ac2);background:rgba(30,77,123,.08);padding:2px 7px;border-radius:999px}
 .rk-badge.tip{color:var(--ac);background:rgba(200,75,49,.09)}
-.rk-det{margin:8px 0 6px 29px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);display:grid;gap:8px}
+.rk-det{margin:8px 0 6px 28px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);display:grid;gap:8px}
 .rk-tip-box{font-size:13px;line-height:1.45;color:var(--tx);background:rgba(217,138,43,.09);border-left:3px solid var(--gold);padding:8px 10px;border-radius:8px;white-space:pre-line}
 .rk-add{display:flex;gap:6px;margin-top:10px}
 .rk-add input{flex:1;padding:7px 10px;font-size:13.5px}
-.rk-tools{display:flex;gap:5px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.rk-order{display:flex;gap:4px}
+
+.food-box{
+  background:rgba(217,138,43,.07);border:1px solid rgba(217,138,43,.28);
+  border-radius:12px;padding:9px 11px;margin:12px 0 6px;
+}
+.food-box summary{font-weight:800;font-size:13px;color:var(--ac);cursor:pointer;list-style:none}
+.food-grid{display:grid;gap:6px;margin-top:8px;font-size:12.5px;line-height:1.4}
+.food-grid div b{color:var(--ac2)}
 
 .map-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
@@ -145,10 +155,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
 .exp-val-box{text-align:right;white-space:nowrap}
 .exp-val{font-weight:800;font-size:14px;color:var(--ac);display:block}
 .exp-val-sub{font-size:11px;color:var(--mut);display:block}
-.hotels-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 13px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.hotels-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 13px;margin-bottom:8px;box-shadow:var(--shadow-sm)}
 .hotels-box summary{font-weight:800;font-size:13.5px;color:var(--ac2);cursor:pointer;list-style:none}
 .hotels-box .g{margin-top:8px}
-.rk-top-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.rk-top-bar{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px;flex-wrap:wrap}
 
 #msg{color:var(--ac);font-weight:700;text-align:center;font-size:12.5px;min-height:18px;margin:2px 0 4px}
 .modal-bg{position:fixed;inset:0;background:rgba(22,16,12,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -163,7 +173,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
     <div class="top">
       <div class="brand">
         <h1>✈️ Europa 2027</h1>
-        <small>Roma · Florença · Milão · Barcelona · Madrid</small>
+        <small>Roma · Florença + Siena · Milão · Barcelona · Madrid</small>
       </div>
       <div class="top-r">
         <button type="button" class="cfg-btn" id="btnCfg" title="Configurar leitura automática com IA">⚙️ IA</button>
@@ -205,7 +215,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
       </select>
     </label>
     <label>Título<input type="text" id="mText" placeholder="Ex.: Reservar restaurante em Trastevere"></label>
-    <label>Detalhes / data prevista<input type="text" id="mWhen" placeholder="Ex.: 27/01 · 20h00"></label>
+    <label>Detalhes / data prevista<input type="text" id="mWhen" placeholder="Ex.: 26/01 · 19h30"></label>
     <label>Site / link (opcional)<input type="text" id="mUrl" placeholder="Ex.: booking.com"></label>
     <div class="row-actions">
       <button type="button" class="btn-sm" id="mCancel">Cancelar</button>
@@ -221,6 +231,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,75,49,.25);bo
     <div class="row-actions">
       <button type="button" class="btn-sm" id="rkCancel">Cancelar</button>
       <button type="button" class="btn-sm btn-pri" id="rkSave">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="jsonModal">
+  <div class="modal">
+    <h3>📥 Importar roteiro (JSON)</h3>
+    <p style="margin:0;font-size:12.5px;color:var(--mut)">Cole o JSON de dias aqui para atualizar o roteiro inteiro de uma vez, sem nunca mais precisar mexer no GitHub.</p>
+    <textarea id="jsonInput" rows="8" placeholder='[{"id":"d0","d":"24/01 dom","s":"Madrid → Roma","city":"Roma","items":["..."]}]'></textarea>
+    <div class="row-actions">
+      <button type="button" class="btn-sm" id="jsonCancel">Cancelar</button>
+      <button type="button" class="btn-sm btn-pri" id="jsonSave">Importar e salvar</button>
     </div>
   </div>
 </div>
@@ -255,25 +277,74 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const tripRef = doc(db, "viagens", "europa2027_v2");
 
+const FOOD_GUIDES = {
+  "Roma": [
+    ["☕ Café", "Sant'Eustachio Il Caffè (Pantheon) ou Barnum (Navona) — cappuccino + cornetto."],
+    ["🍽️ Almoço", "Pizzarium Bonci (Vaticano) ou Supplì Roma (Trastevere) — pizza al taglio."],
+    ["🍦 Lanche / Gelato", "Giolitti (Pantheon) ou Otaleg (Trastevere)."],
+    ["🍷 Vinho / Aperitivo", "Bar del Fico (Navona) ou Il Goccetto."],
+    ["🍺 Cerveja", "Ma Che Siete Venuti a Fà (Trastevere) ou Open Baladin."],
+    ["🌙 Jantar", "Flavio al Velavevodetto (Testaccio — carbonara/cacio e pepe) e Da Enzo al 29 ou Tonnarello (Trastevere)."]
+  ],
+  "Florença": [
+    ["☕ Café", "Caffè Gilli (Piazza della Repubblica) ou Ditta Artigianale (Oltrarno)."],
+    ["🍽️ Almoço", "All'Antico Vinaio (schiacciata) ou 2º andar do Mercato Centrale."],
+    ["🍷 Vinho / Aperitivo", "Buchette del vino (janelinhas de Chianti) e Enoteca Pitti Gola e Cantina."],
+    ["🌙 Jantar", "Trattoria Sostanza ou Trattoria Cammillo (Santo Spirito) — Bistecca alla fiorentina."]
+  ],
+  "Milão": [
+    ["☕ Café", "Pasticceria Marchesi 1824 (Galleria Vittorio Emanuele II)."],
+    ["🍽️ Almoço", "Luini (perto do Duomo) — panzerotto quentinho."],
+    ["🍸 Aperitivo", "Mag Café ou Rita & Cocktails (Navigli) — Negroni Sbagliato / Aperol Spritz."],
+    ["🍺 Cerveja", "Birrificio Lambrate (artesanal)."],
+    ["🌙 Jantar", "Ratanà (risoto milanês) ou Osteria Conchetta (Navigli)."]
+  ],
+  "Barcelona": [
+    ["☕ Café", "Satan's Coffee Corner (Gótico) ou Granja Petitbo."],
+    ["🍽️ Almoço", "Mercat de Sant Antoni ou El Quim de la Boqueria."],
+    ["☕ Lanche", "Granja M. Viader (Gótico) — chocolate quente espesso com churros."],
+    ["🥂 Cava / Vermute", "El Xampanyet (El Born) — garrafa de cava da casa + tapas."],
+    ["🍺 Cerveja", "BierCaB (uma das melhores casas artesanais da Europa)."],
+    ["🌙 Jantar / Tapas", "Carrer de Blai (Poble-sec): Blai 9 ou La Tasqueta de Blai (pinchos)."]
+  ],
+  "Madrid": [
+    ["☕ Café", "Chocolatería San Ginés (churros con chocolate) ou Hola Coffee."],
+    ["🍽️ Almoço", "Mercado de San Miguel ou Casa Labra (bolinho de bacalhau, perto da Sol)."],
+    ["🍷 Vinho", "La Venencia (histórico de vinhos Jerez)."],
+    ["🍺 Cerveja (caña)", "El Doble (Chamberí) ou Cervecería Santa Bárbara."],
+    ["🌙 Jantar / Tapas", "Cava Baja (La Latina): Casa Lucio (huevos rotos) ou Taberna La Concha."]
+  ]
+};
+
 const DEFAULT_TIPS = {
   "d0_0": "✈️ Conexão Madrid (MAD) → Roma (FCO):\n• Siga as placas 'Conexiones / Connections'.\n• Se chegar no T4S, pegue o trem subterrâneo gratuito até o T4 (~4 min).\n• Tenha em mãos passaporte e bilhete do voo de Roma para a imigração Schengen.",
   "d0_1": "🚆 Aeroporto Roma (FCO) → Hotel / Centro:\n• Siga as placas 'Stazione / Trains' no Terminal 1/3.\n• Rápido: Leonardo Express (direto até Roma Termini, ~32 min).\n• Econômico: trem regional FL1 (Trastevere/Ostiense).\n• Pagamento: cartão por aproximação (Wise) passa nas catracas Tap&Go.",
   "d1_2": "🏛️ Coliseu, Fórum e Palatino:\n• Leve passaporte original (ingresso nominal). Chegue 20 min antes.",
-  "d2_0": "⛪ Vaticano e Capela Sistina:\n• Ombros e joelhos cobertos. Entre apenas pelo horário do QR Code.",
-  "d4_0": "🚄 Trem Roma Termini → Florença (SMN):\n• Veja o 'Binario' (plataforma) no painel 'Partenze' 15 min antes.\n• QR Code direto no app Trenitalia/Italo — não precisa imprimir."
+  "d1_6": "🌙 Jantar em Testaccio:\n• Flavio al Velavevodetto — famoso pela carbonara e cacio e pepe.",
+  "d2_5": "🌙 Jantar em Trastevere:\n• Da Enzo al 29 (chegue cedo) ou Tonnarello.\n• Cerveja artesanal antes: Ma Che Siete Venuti a Fà.",
+  "d3_0": "⛪ Audiência Geral do Papa (quarta-feira):\n• Acontece às quartas de manhã (~09h00) na Praça de São Pedro.\n• Ingresso gratuito (solicitar antes ou chegar cedo para a fila de segurança).",
+  "d3_2": "⛪ Museus do Vaticano e Capela Sistina:\n• Ombros e joelhos cobertos. Almoço rápido antes: Pizzarium Bonci.",
+  "d4_0": "🚄 Trem Roma Termini → Florença (SMN):\n• Veja o 'Binario' no painel 'Partenze' 15 min antes.\n• QR Code direto no app Trenitalia/Italo.",
+  "d4_5": "🌅 Pôr do sol em Florença:\n• No fim de janeiro o sol se põe ~17h15–17h20. Subida tranquila a partir da Ponte Vecchio.",
+  "d4_6": "🌙 Jantar em Santo Spirito:\n• Trattoria Cammillo ou Enoteca Pitti Gola e Cantina (vinho antes).",
+  "d6_5": "🍸 Aperitivo e jantar em Navigli:\n• Mag Café ou Rita & Cocktails (Negroni Sbagliato) e Osteria Conchetta.",
+  "d8_4": "🌙 Jantar em Gràcia:\n• Descendo dos Bunkers del Carmel você já cai no bairro cheio de bares locais.",
+  "d9_3": "🌙 Tapas em Poble-sec:\n• Carrer de Blai: Blai 9 ou La Tasqueta de Blai (sistema de pinchos).",
+  "d11_3": "🍺 Chamberí:\n• Peça 'una caña' bem gelada no El Doble.",
+  "d12_4": "🌙 Tapas em La Latina:\n• Cava Baja: Casa Lucio (huevos rotos) ou Taberna La Concha."
 };
 
-// Todas as 49 tarefas
+// Todas as 49 tarefas (com datas atualizadas: Vaticano na quarta 27/01, Borghese na terça 26/01, Siena cravada)
 const SEED_TASKS = [
   {id:"t1",c:"Jogo",t:"Confirmar o horário de Milan x Juventus",w:"31/01 · 2 noites em Milão",u:"acmilan.com"},
   {id:"t2",c:"Jogo",t:"Comprar 2 ingressos do San Siro",w:"31/01 · meta de R$ 700 por pessoa",u:"acmilan.com"},
   {id:"t3",c:"Voos e trens",t:"Voos internacionais",w:"Ida 23/01 às 18h20 · volta 08/02 às 12h00",u:""},
   {id:"t4",c:"Voos e trens",t:"Transporte até o aeroporto (23/01) e volta (08/02)",w:"Chegar 15h00–15h20 na ida",u:""},
   {id:"t5",c:"Voos e trens",t:"Voo Madrid → Roma",w:"24/01 · previsto: Iberia IB0649, 11h30 (T4) → 13h55 (FCO T1)",u:""},
-  {id:"t6",c:"Voos e trens",t:"Voo Milão → Barcelona",w:"01/02 de manhã",u:""},
+  {id:"t6",c:"Voos e trens",t:"Voo Milão → Barcelona",w:"01/02 de manhã (preferência após 11h)",u:""},
   {id:"t7",c:"Voos e trens",t:"Trem Roma → Florença",w:"28/01 · ~09h30",u:"trenitalia.com"},
   {id:"t8",c:"Voos e trens",t:"Trem Florença → Milão",w:"30/01 · ~09h30",u:"italotreno.it"},
-  {id:"t9",c:"Voos e trens",t:"Trem Florença ⇄ Siena (ou Lucca)",w:"29/01 · bate-volta",u:"trenitalia.com"},
+  {id:"t9",c:"Voos e trens",t:"Trem Florença ⇄ Siena",w:"29/01 · bate-volta",u:"trenitalia.com"},
   {id:"t10",c:"Voos e trens",t:"Trem Barcelona → Madrid",w:"04/02 · ~10h00",u:"renfe.com"},
   {id:"t11",c:"Voos e trens",t:"Trem Madrid ⇄ Toledo",w:"06/02 · ida ~08h45",u:"renfe.com"},
   {id:"t12",c:"Hospedagem",t:"Hotel em Roma",w:"24–28/01 · 4 noites",u:"booking.com"},
@@ -281,19 +352,19 @@ const SEED_TASKS = [
   {id:"t14",c:"Hospedagem",t:"Hotel em Milão",w:"30/01–01/02 · 2 noites",u:"booking.com"},
   {id:"t15",c:"Hospedagem",t:"Hotel em Barcelona",w:"01–04/02 · 3 noites",u:"booking.com"},
   {id:"t16",c:"Hospedagem",t:"Hotel em Madrid",w:"04–08/02 · 4 noites",u:"booking.com"},
-  {id:"t17",c:"Ingressos e tours",t:"Coliseu, Fórum e Palatino",w:"25/01 · 09h45",u:"ticketing.colosseo.it"},
-  {id:"t18",c:"Ingressos e tours",t:"Basílica de San Clemente",w:"25/01 · 14h00",u:"basilicasanclemente.com"},
-  {id:"t19",c:"Ingressos e tours",t:"Museus do Vaticano e Capela Sistina",w:"26/01 · 08h30",u:"tickets.museivaticani.va"},
-  {id:"t20",c:"Ingressos e tours",t:"Galleria Borghese",w:"27/01 · 11h00",u:"galleriaborghese.beniculturali.it"},
-  {id:"t21",c:"Ingressos e tours",t:"Galleria dell’Accademia (David)",w:"29/01 · 16h30",u:"b-ticket.com"},
-  {id:"t22",c:"Ingressos e tours",t:"Duomo de Milão e terraços",w:"30/01 · 14h00",u:"duomomilano.it"},
-  {id:"t23",c:"Ingressos e tours",t:"Park Güell",w:"01/02 · 15h00",u:"parkguell.barcelona"},
-  {id:"t24",c:"Ingressos e tours",t:"Tour do Spotify Camp Nou",w:"02/02 · 12h30",u:"fcbarcelona.com"},
-  {id:"t25",c:"Ingressos e tours",t:"Sagrada Família",w:"03/02 · 09h30",u:"sagradafamilia.org"},
-  {id:"t26",c:"Ingressos e tours",t:"Museu do Prado",w:"05/02 · 10h30",u:"museodelprado.es"},
-  {id:"t27",c:"Ingressos e tours",t:"Palácio Real",w:"05/02 · 14h30",u:"patrimonionacional.es"},
-  {id:"t28",c:"Ingressos e tours",t:"Toledo: Catedral Primada e Alcázar",w:"06/02 · 10h00–15h30",u:""},
-  {id:"t29",c:"Ingressos e tours",t:"Tour do Santiago Bernabéu",w:"07/02 · 15h30",u:"realmadrid.com"},
+  {id:"t17",c:"Ingressos e tours",t:"Coliseu, Fórum e Palatino",w:"25/01 (seg) · 09h45",u:"ticketing.colosseo.it"},
+  {id:"t18",c:"Ingressos e tours",t:"Basílica de San Clemente",w:"25/01 (seg) · 14h00",u:"basilicasanclemente.com"},
+  {id:"t19",c:"Ingressos e tours",t:"Galleria Borghese",w:"26/01 (ter) · 11h00",u:"galleriaborghese.beniculturali.it"},
+  {id:"t20",c:"Ingressos e tours",t:"Museus do Vaticano e Capela Sistina",w:"27/01 (qua) · 14h00 (Audiência Papal de manhã!)",u:"tickets.museivaticani.va"},
+  {id:"t21",c:"Ingressos e tours",t:"Galleria dell’Accademia (David)",w:"29/01 (sex) · 17h00",u:"b-ticket.com"},
+  {id:"t22",c:"Ingressos e tours",t:"Duomo de Milão e terraços",w:"30/01 (sáb) · 14h00",u:"duomomilano.it"},
+  {id:"t23",c:"Ingressos e tours",t:"Park Güell",w:"01/02 (seg) · 15h00",u:"parkguell.barcelona"},
+  {id:"t24",c:"Ingressos e tours",t:"Tour do Spotify Camp Nou",w:"02/02 (ter) · 12h30",u:"fcbarcelona.com"},
+  {id:"t25",c:"Ingressos e tours",t:"Sagrada Família",w:"03/02 (qua) · 09h30",u:"sagradafamilia.org"},
+  {id:"t26",c:"Ingressos e tours",t:"Museu do Prado",w:"05/02 (sex) · 10h30",u:"museodelprado.es"},
+  {id:"t27",c:"Ingressos e tours",t:"Palácio Real",w:"05/02 (sex) · 14h30",u:"patrimonionacional.es"},
+  {id:"t28",c:"Ingressos e tours",t:"Toledo: Catedral Primada e Alcázar",w:"06/02 (sáb) · 09h30–16h00",u:""},
+  {id:"t29",c:"Ingressos e tours",t:"Tour do Santiago Bernabéu",w:"07/02 (dom) · 15h30",u:"realmadrid.com"},
   {id:"t30",c:"Documentos e extras",t:"Conferir ETIAS e regras de entrada",w:"Antes de embarcar",u:"travel-europe.europa.eu/pt/etias"},
   {id:"t31",c:"Documentos e extras",t:"Conferir a validade dos passaportes",w:"Dos dois",u:""},
   {id:"t32",c:"Documentos e extras",t:"Seguro-viagem",w:"Para os dois",u:""},
@@ -316,7 +387,7 @@ const SEED_TASKS = [
   {id:"t49",c:"Offline e segurança",t:"Imprimir voo de volta e hotéis principais",w:"Opcional, como reserva se o celular falhar",u:""}
 ];
 
-// Roteiro separado: 1 linha = 1 deslocamento, check-in ou passeio
+// Roteiro definitivo revisado (1 linha = 1 passo, 7 corridas, Audiência Papal quarta, Siena, pôr do sol exato)
 const SEED_DAYS = [
   {id:"d0",d:"24/01 dom",s:"Madrid → Roma",city:"Roma",items:[
     "06h05 Chegada em Madrid (MAD) · conexão para Roma",
@@ -332,45 +403,50 @@ const SEED_DAYS = [
     "09h45 Coliseu, Fórum e Palatino",
     "14h00 Basílica de San Clemente",
     "15h30 Campidoglio e Piazza Venezia",
-    "17h00 Aventino: Giardino degli Aranci",
+    "16h45 Aventino: Giardino degli Aranci + fechadura",
     "20h00 Jantar romano em Testaccio"
   ]},
-  {id:"d2",d:"26/01 ter",s:"Vaticano",city:"Roma",items:[
-    "08h30 Museus do Vaticano e Capela Sistina",
-    "14h00 Basílica de São Pedro",
-    "16h30 Castel Sant’Angelo"
-  ]},
-  {id:"d3",d:"27/01 qua",s:"Roma clássica + Coppedè",city:"Roma",items:[
+  {id:"d2",d:"26/01 ter",s:"Roma clássica + Coppedè + Trastevere",city:"Roma",items:[
     "🏃 07h30 Corrida 10 km: Villa Borghese",
     "08h45 Banho e troca de roupa no hotel",
     "11h00 Galleria Borghese",
     "13h15 Quartiere Coppedè",
     "15h00 Piazza di Spagna e Campo de’ Fiori",
-    "19h30 Trastevere (jantar)"
+    "19h30 Jantar em Trastevere"
   ]},
-  {id:"d4",d:"28/01 qui",s:"Roma → Florença + Oltrarno",city:"Florença",items:[
+  {id:"d3",d:"27/01 qua",s:"Vaticano (Audiência Papal)",city:"Roma",items:[
+    "08h00 Audiência Geral do Papa (Praça de São Pedro)",
+    "11h30 Basílica de São Pedro",
+    "14h00 Museus do Vaticano e Capela Sistina",
+    "16h45 Castel Sant’Angelo (pôr do sol no Tibre)"
+  ]},
+  {id:"d4",d:"28/01 qui",s:"Roma → Florença + Pôr do Sol",city:"Florença",items:[
     "09h30 Trem Roma Termini → Firenze S. M. Novella",
-    "11h30 Estação SMN → check-in no hotel em Florença",
-    "13h30 Duomo, Piazza della Signoria e Ponte Vecchio",
+    "11h15 Estação SMN → check-in no hotel em Florença",
+    "13h00 Duomo, Piazza della Signoria e almoço",
     "15h00 Oltrarno: ateliês",
-    "16h15 Piazzale Michelangelo",
-    "19h30 Santo Spirito / San Frediano"
+    "16h15 Ponte Vecchio (luz dourada)",
+    "16h50 Piazzale Michelangelo (pôr do sol)",
+    "19h30 Jantar em Santo Spirito / San Frediano"
   ]},
-  {id:"d5",d:"29/01 sex",s:"Florença + Siena / Lucca",city:"Florença",items:[
+  {id:"d5",d:"29/01 sex",s:"Florença + Bate-volta Siena",city:"Florença",items:[
     "🏃 07h15 Corrida 8–10 km: Arno e Cascine",
-    "09h30 Bate-volta Siena (ou Lucca)",
-    "16h30 Galleria dell’Accademia (David)",
-    "19h30 Bistecca alla fiorentina"
+    "09h30 Bate-volta Siena (Piazza del Campo e Catedral)",
+    "16h00 Retorno a Florença",
+    "17h00 Galleria dell’Accademia (David)",
+    "19h30 Jantar: Bistecca alla fiorentina"
   ]},
   {id:"d6",d:"30/01 sáb",s:"Florença → Milão",city:"Milão",items:[
     "09h30 Trem Florença → Milano Centrale",
-    "12h00 Milano Centrale → check-in no hotel em Milão",
-    "14h00 Duomo e Galleria Vittorio Emanuele II",
-    "16h00 Castelo Sforzesco e Parco Sempione",
-    "19h00 Navigli"
+    "11h45 Milano Centrale → check-in no hotel em Milão",
+    "14h00 Duomo di Milano e terraços",
+    "15h30 Galleria Vittorio Emanuele II",
+    "16h15 Castelo Sforzesco e Parco Sempione",
+    "18h30 Aperitivo e jantar em Navigli"
   ]},
   {id:"d7",d:"31/01 dom",s:"Milão: Lincoln + Jogo",city:"Milão",items:[
     "🏃 08h00 Corrida 8–10 km: Naviglio Martesana",
+    "09h30 Banho e troca de roupa no hotel",
     "11h00 Via Abramo Lincoln",
     "Tarde/Noite: Milan x Juventus no San Siro"
   ]},
@@ -378,38 +454,44 @@ const SEED_DAYS = [
     "Manhã: Voo Milão → Barcelona (BCN)",
     "12h00 Aeroporto BCN → check-in no hotel em Barcelona",
     "15h00 Park Güell",
-    "17h00 Turó de la Rovira",
-    "19h00 Gràcia"
+    "17h15 Turó de la Rovira (pôr do sol)",
+    "19h15 Jantar em Gràcia"
   ]},
   {id:"d9",d:"02/02 ter",s:"Barcelona: Orla + Camp Nou",city:"Barcelona",items:[
     "🏃 08h00 Corrida 10 km: Barceloneta",
+    "09h30 Banho e troca de roupa no hotel",
     "12h30 Tour do Spotify Camp Nou",
     "16h00 Mercat de Sant Antoni",
     "19h30 Tapas em Poble-sec"
   ]},
   {id:"d10",d:"03/02 qua",s:"Barcelona: Sagrada + Bairros",city:"Barcelona",items:[
     "09h30 Sagrada Família",
+    "13h00 Almoço e deslocamento ao centro antigo",
     "14h30 El Born, La Ribera e Bairro Gótico"
   ]},
   {id:"d11",d:"04/02 qui",s:"Barcelona → Madrid",city:"Madrid",items:[
     "10h00 Trem Barcelona Sants → Madrid Atocha",
-    "13h00 Estação Atocha → check-in no hotel em Madrid",
+    "13h15 Estação Atocha → check-in no hotel em Madrid",
     "15h00 Gran Vía, Sol e Plaza Mayor",
-    "19h30 Chamberí"
+    "19h30 Caña e jantar em Chamberí"
   ]},
-  {id:"d12",d:"05/02 sex",s:"Madrid: Retiro + Prado",city:"Madrid",items:[
+  {id:"d12",d:"05/02 sex",s:"Madrid: Retiro + Prado + Debod",city:"Madrid",items:[
     "🏃 08h00 Corrida 10 km: Parque del Retiro",
+    "09h30 Banho e troca de roupa no hotel",
     "10h30 Museu do Prado",
-    "15h00 Palácio Real e Templo de Debod",
+    "14h30 Palácio Real de Madrid",
+    "17h45 Templo de Debod (pôr do sol)",
     "19h30 Tapas em La Latina"
   ]},
-  {id:"d13",d:"06/02 sáb",s:"Toledo + Lavapiés",city:"Madrid",items:[
+  {id:"d13",d:"06/02 sáb",s:"Bate-volta Toledo",city:"Madrid",items:[
     "08h45 Trem Atocha → Toledo",
-    "10h00 Catedral Primada e Alcázar de Toledo",
+    "09h30 Catedral Primada e Alcázar de Toledo",
     "18h30 Trem Toledo → Madrid Atocha"
   ]},
-  {id:"d14",d:"07/02 dom",s:"Madrid Local + Bernabéu",city:"Madrid",items:[
-    "09h30 El Rastro",
+  {id:"d14",d:"07/02 dom",s:"Madrid: Corrida + El Rastro + Bernabéu",city:"Madrid",items:[
+    "🏃 07h30 Corrida 5–8 km: Casa de Campo / Madrid Río",
+    "08h30 Banho e troca de roupa no hotel",
+    "09h30 Feira de El Rastro",
     "15h30 Tour do Santiago Bernabéu",
     "19h30 Jantar de despedida"
   ]},
@@ -449,7 +531,7 @@ function resolvePlace(text, city, hotelAddr){
   const s = String(text||"").toLowerCase();
   if(s.includes("check-in") || s.includes("banho") || s.includes("troca de roupa")) return hotelAddr || city;
   if(s.includes("fco") || s.includes("fiumicino")) return "Aeroporto de Roma Fiumicino (FCO)";
-  if(s.includes("bcn") || s.includes("el prat") || s.includes("barcelona (bcn)")) return "Aeroporto de Barcelona El Prat (BCN)";
+  if(s.includes("bcn") || s.includes("el prat")) return "Aeroporto de Barcelona El Prat (BCN)";
   if(s.includes("mad") || s.includes("barajas")) return "Aeroporto Adolfo Suárez Madrid-Barajas (MAD)";
   if(s.includes("trevi")) return "Fontana di Trevi, Roma";
   if(s.includes("pantheon")) return "Pantheon, Roma";
@@ -459,25 +541,28 @@ function resolvePlace(text, city, hotelAddr){
   if(s.includes("san clemente")) return "Basilica di San Clemente, Roma";
   if(s.includes("campidoglio")) return "Piazza del Campidoglio, Roma";
   if(s.includes("giardino degli aranci") || s.includes("aventino")) return "Giardino degli Aranci, Roma";
-  if(s.includes("testaccio")) return "Testaccio, Roma";
+  if(s.includes("testaccio")) return "Flavio al Velavevodetto, Roma";
+  if(s.includes("audiência") || s.includes("são pedro")) return "Praça de São Pedro, Vaticano";
   if(s.includes("museus do vaticano")) return "Museus do Vaticano, Roma";
-  if(s.includes("são pedro")) return "Basilica di San Pietro, Vaticano";
   if(s.includes("sant’angelo") || s.includes("sant'angelo")) return "Castel Sant'Angelo, Roma";
   if(s.includes("galleria borghese")) return "Galleria Borghese, Roma";
   if(s.includes("villa borghese")) return "Villa Borghese, Roma";
   if(s.includes("coppedè")) return "Quartiere Coppedè, Roma";
   if(s.includes("piazza di spagna")) return "Piazza di Spagna, Roma";
-  if(s.includes("trastevere")) return "Trastevere, Roma";
+  if(s.includes("trastevere")) return "Tonnarello, Trastevere, Roma";
   if(s.includes("firenze s. m. novella") || s.includes("estação smn")) return "Stazione di Firenze Santa Maria Novella, Florença";
   if(s.includes("duomo") && city==="Florença") return "Duomo di Firenze, Florença";
   if(s.includes("oltrarno")) return "Oltrarno, Florença";
+  if(s.includes("ponte vecchio")) return "Ponte Vecchio, Florença";
   if(s.includes("piazzale michelangelo")) return "Piazzale Michelangelo, Florença";
   if(s.includes("santo spirito")) return "Piazza Santo Spirito, Florença";
   if(s.includes("cascine")) return "Parco delle Cascine, Florença";
   if(s.includes("siena")) return "Piazza del Campo, Siena";
   if(s.includes("accademia")) return "Galleria dell'Accademia, Florença";
+  if(s.includes("bistecca")) return "Trattoria Sostanza, Florença";
   if(s.includes("milano centrale")) return "Milano Centrale, Milão";
   if(s.includes("duomo") && city==="Milão") return "Duomo di Milano, Milão";
+  if(s.includes("galleria vittorio")) return "Galleria Vittorio Emanuele II, Milão";
   if(s.includes("sforzesco")) return "Castello Sforzesco, Milão";
   if(s.includes("navigli")) return "Navigli, Milão";
   if(s.includes("martesana")) return "Naviglio Martesana, Milão";
@@ -489,17 +574,19 @@ function resolvePlace(text, city, hotelAddr){
   if(s.includes("barceloneta")) return "Playa de la Barceloneta, Barcelona";
   if(s.includes("camp nou")) return "Spotify Camp Nou, Barcelona";
   if(s.includes("sant antoni")) return "Mercat de Sant Antoni, Barcelona";
-  if(s.includes("poble-sec")) return "Poble-sec, Barcelona";
+  if(s.includes("poble-sec")) return "Carrer de Blai, Poble-sec, Barcelona";
   if(s.includes("sagrada família")) return "Sagrada Família, Barcelona";
   if(s.includes("el born")) return "El Born, Barcelona";
   if(s.includes("atocha")) return "Estación de Madrid Puerta de Atocha, Madrid";
   if(s.includes("gran vía") || s.includes("sol")) return "Puerta del Sol, Madrid";
-  if(s.includes("chamberí")) return "Chamberí, Madrid";
+  if(s.includes("chamberí")) return "El Doble, Chamberí, Madrid";
   if(s.includes("retiro")) return "Parque del Retiro, Madrid";
   if(s.includes("prado")) return "Museo del Prado, Madrid";
   if(s.includes("palácio real")) return "Palacio Real de Madrid, Madrid";
-  if(s.includes("la latina")) return "La Latina, Madrid";
+  if(s.includes("debod")) return "Templo de Debod, Madrid";
+  if(s.includes("la latina")) return "Cava Baja, La Latina, Madrid";
   if(s.includes("toledo")) return "Catedral Primada de Toledo, Toledo";
+  if(s.includes("casa de campo") || s.includes("madrid río")) return "Madrid Río, Madrid";
   if(s.includes("el rastro")) return "El Rastro, Madrid";
   if(s.includes("bernabéu")) return "Estadio Santiago Bernabéu, Madrid";
   const cleaned = String(text||"").replace(/^[^\p{L}\p{N}]+/u,"").replace(/^\d{1,2}h\d{2}\s*/i,"").replace(/^.*:\s*/,"").split(/[,+;|→]/)[0].trim();
@@ -518,18 +605,14 @@ async function saveState(patch){
 
 async function callGeminiWithFile(key, file, prompt){
   const base64 = await new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result.split(",")[1]);
-    r.onerror = reject;
-    r.readAsDataURL(file);
+    const r = new FileReader(); r.onload = () => resolve(r.result.split(",")[1]); r.onerror = reject; r.readAsDataURL(file);
   });
   const mime = file.type || "application/pdf";
   const candidates = ["models/gemini-3.5-flash-lite","models/gemini-3.5-flash","models/gemini-3.0-flash","models/gemini-2.0-flash"];
   let lastErr = "";
   for(const modelName of candidates){
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }] }],
         generationConfig: { responseMimeType: "application/json" }
@@ -552,15 +635,8 @@ async function readVoucherWithAI(file, scope, id){
   if(!key){ $("#cfgModal").classList.add("open"); return say("Cole sua chave do Gemini em ⚙️ IA."); }
   say("✨ Lendo voucher automaticamente com IA…");
   try{
-    const prompt = `Você é um assistente de viagem na Europa (Roma, Florença, Milão, Barcelona, Madrid).
-Leia este voucher/passagem/ingresso anexado e responda APENAS em JSON válido (sem markdown), com estas chaves:
-{
-  "date": "YYYY-MM-DD ou vazio",
-  "time": "HH:MM ou vazio",
-  "gate": "Terminal, portão, plataforma ou endereço curto",
-  "summary": "Resumo objetivo: companhia/hotel/local, número do voo/trem, localizador/código de reserva, check-in/out ou regras",
-  "tips": "Dicas práticas de logística: qual transporte/trem pegar ao chegar, onde descer, como pagar (cartão Wise/aproximação), caminho até o próximo ponto"
-}`;
+    const prompt = `Você é um assistente de viagem na Europa. Leia este voucher/passagem/ingresso e responda APENAS em JSON válido (sem markdown):
+{"date":"YYYY-MM-DD ou vazio","time":"HH:MM ou vazio","gate":"Terminal, portão, plataforma ou endereço curto","summary":"Resumo objetivo","tips":"Dicas práticas de logística"}`;
     const { parsed, modelName } = await callGeminiWithFile(key, file, prompt);
     const combinedNotes = [parsed.summary, parsed.tips ? "\n\n💡 Dicas:\n" + parsed.tips : ""].filter(Boolean).join("");
     if(scope === "t"){
@@ -587,22 +663,15 @@ async function readReceiptWithAI(file){
   if(!key){ $("#cfgModal").classList.add("open"); return say("Cole sua chave do Gemini em ⚙️ IA."); }
   say("✨ Lendo cupom / recibo com IA…");
   try{
-    const prompt = `Você é um assistente financeiro de viagem na Europa.
-Leia este cupom fiscal, recibo ou voucher e responda APENAS em JSON válido (sem markdown):
-{
-  "desc": "Nome curto do estabelecimento ou despesa",
-  "val": 0.00,
-  "cur": "EUR ou BRL",
-  "cat": "Escolha exatamente uma: Alimentação, Transporte, Ingressos, Hospedagem, Voos e trens, Compras, Extras",
-  "city": "Escolha exatamente uma: Roma, Florença, Milão, Barcelona, Madrid, Geral"
-}`;
+    const prompt = `Leia este cupom fiscal/recibo e responda APENAS em JSON válido:
+{"desc":"Nome curto","val":0.00,"cur":"EUR ou BRL","cat":"Alimentação|Transporte|Ingressos|Hospedagem|Voos e trens|Compras|Extras","city":"Roma|Florença|Milão|Barcelona|Madrid|Geral"}`;
     const { parsed, modelName } = await callGeminiWithFile(key, file, prompt);
     if(parsed.desc && $("#exDesc")) $("#exDesc").value = parsed.desc;
     if(parsed.val != null && !isNaN(parseFloat(parsed.val)) && $("#exVal")) $("#exVal").value = parseFloat(parsed.val).toFixed(2);
     if((parsed.cur==="EUR" || parsed.cur==="BRL") && $("#exCur")) $("#exCur").value = parsed.cur;
     if(EXP_CATS.includes(parsed.cat) && $("#exCat")) $("#exCat").value = parsed.cat;
     if([...CITIES,"Geral"].includes(parsed.city) && $("#exCity")) $("#exCity").value = parsed.city;
-    say("✨ Dados preenchidos (" + modelName + ")! Confira e toque em Salvar despesa.");
+    say("✨ Dados preenchidos (" + modelName + ")!");
   }catch(err){ console.error(err); say("Erro " + err.message); }
 }
 
@@ -613,9 +682,7 @@ onSnapshot(tripRef, (snap) => {
     let tList = Array.isArray(d.tasksList) ? [...d.tasksList] : [];
     const existingIds = new Set(tList.map(x => x.id));
     let added = false;
-    for(const seed of SEED_TASKS){
-      if(!existingIds.has(seed.id)){ tList.push(seed); added = true; }
-    }
+    for(const seed of SEED_TASKS){ if(!existingIds.has(seed.id)){ tList.push(seed); added = true; } }
     state.tasksList = tList;
     state.days = Array.isArray(d.days) && d.days.length ? d.days : SEED_DAYS;
     state.taskData = d.taskData || {};
@@ -633,9 +700,7 @@ onSnapshot(tripRef, (snap) => {
 }, () => { $("#st").textContent = "Erro de conexão"; });
 
 function calcTotals(){
-  const rate = getRate();
-  const budBrl = Number(state.budget.brl || 0);
-  const budEur = budBrl / rate;
+  const rate = getRate(), budBrl = Number(state.budget.brl || 0), budEur = budBrl / rate;
   const spentBrl = state.expenses.reduce((sum, e) => sum + (e.cur === "EUR" ? Number(e.val||0) * rate : Number(e.val||0)), 0);
   const spentEur = spentBrl / rate;
   return { rate, budBrl, budEur, spentBrl, spentEur, remBrl: budBrl - spentBrl, remEur: budEur - spentEur };
@@ -654,8 +719,7 @@ function render(){
     $("#sum").textContent = `${rd} de ${rk} itens do roteiro feitos`;
     $("#pct").textContent = pct + "%"; $("#pb").style.width = pct + "%";
   } else {
-    const t = calcTotals();
-    const pct = t.budBrl > 0 ? Math.min(100, Math.round(t.spentBrl/t.budBrl*100)) : 0;
+    const t = calcTotals(), pct = t.budBrl > 0 ? Math.min(100, Math.round(t.spentBrl/t.budBrl*100)) : 0;
     $("#sum").textContent = `Gasto: ${money(t.spentBrl,"BRL")} (${money(t.spentEur,"EUR")})`;
     $("#pct").textContent = t.budBrl > 0 ? pct + "%" : "—"; $("#pb").style.width = pct + "%";
   }
@@ -682,9 +746,8 @@ function renderLinksSection(scope, id, linksArr, legacyUrl){
   </div>`;
 }
 
-function renderTaskCard(base){
-  const d = state.taskData[base.id] || {};
-  const o = openT.has(base.id);
+function renderTaskCard(base, idx, total){
+  const d = state.taskData[base.id] || {}, o = openT.has(base.id);
   const lc = (Array.isArray(d.links) ? d.links.length : 0) + (d.vu ? 1 : 0);
   return `<div class="task${d.done?" done":""}" data-id="${esc(base.id)}">
     <div class="hd">
@@ -694,7 +757,11 @@ function renderTaskCard(base){
         <small>${esc(base.w||"")}${base.u ? " · " + link(base.u) : ""}${lc ? ` · 🔗 ${lc}` : ""}</small>
         ${(d.bd||d.bt) ? `<small class="ok">✔ ${fd(d.bd)} ${esc(d.bt||"")}</small>` : ""}
       </div>
-      <button type="button" class="ex" data-a="tog-t">${o?"▴":"▾"}</button>
+      <div class="mini-btns">
+        <button type="button" class="ex" data-a="mv-task" data-dir="-1" title="Subir">↑</button>
+        <button type="button" class="ex" data-a="mv-task" data-dir="1" title="Descer">↓</button>
+        <button type="button" class="ex" data-a="tog-t">${o?"▴":"▾"}</button>
+      </div>
     </div>
     ${o ? `<div class="det">
       <label class="up-auto">📄 Enviar voucher (PDF/foto) — lê e preenche sozinho
@@ -704,7 +771,7 @@ function renderTaskCard(base){
         <label>Data<input type="date" data-f="bd" value="${esc(d.bd||"")}"></label>
         <label>Hora<input type="time" data-f="bt" value="${esc(d.bt||"")}"></label>
       </div>
-      <label>Resumo, localizador e dicas<textarea rows="4" data-f="n" placeholder="Os dados do voucher e as dicas aparecem aqui automaticamente...">${esc(d.n||"")}</textarea></label>
+      <label>Resumo, localizador e dicas<textarea rows="4" data-f="n" placeholder="Os dados do voucher e as dicas aparecem aqui...">${esc(d.n||"")}</textarea></label>
       <label>Links (Google Drive, vouchers, mapas)</label>
       ${renderLinksSection("t", base.id, d.links, d.vu)}
       <div class="row-actions">
@@ -723,7 +790,7 @@ function renderTasks(){
   if(!list.length) return `<div style="text-align:center;padding:24px;color:var(--mut)">${flt==="p"?"Tudo feito por aqui 🎉":"Nada concluído ainda."}</div>`;
   const g = {};
   list.forEach(t => (g[t.c||"Outras"] = g[t.c||"Outras"] || []).push(t));
-  return Object.keys(g).map(c => `<h2>${esc(c)}</h2>` + g[c].map(renderTaskCard).join("")).join("");
+  return Object.keys(g).map(c => `<h2>${esc(c)}</h2>` + g[c].map((t,i,arr) => renderTaskCard(t,i,arr.length)).join("")).join("");
 }
 
 function renderDays(){
@@ -734,13 +801,23 @@ function renderDays(){
     </div>
   </details>
   <div class="rk-top-bar">
-    <button type="button" class="btn-sm" data-a="reset-rk">↻ Atualizar para roteiro separado (1 linha = 1 passo)</button>
+    <button type="button" class="btn-sm" data-a="open-json">📥 Importar JSON</button>
+    <button type="button" class="btn-sm" data-a="reset-rk">↻ Carregar roteiro revisado</button>
   </div>`;
 
+  let lastCity = "";
   return hotelsHtml + state.days.map((d,di) => {
     const city = inferCity(d);
     const hotelAddr = state.hotels[city] || "";
-    return `<div class="day" data-di="${di}">
+    let foodHtml = "";
+    if(city !== lastCity && FOOD_GUIDES[city]){
+      lastCity = city;
+      foodHtml = `<details class="food-box">
+        <summary>🍽️ Onde comer e beber em ${esc(city)} ▾</summary>
+        <div class="food-grid">${FOOD_GUIDES[city].map(([k,v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>
+      </details>`;
+    }
+    return foodHtml + `<div class="day" data-di="${di}">
     <div class="day-hd"><h3>${esc(d.d)} · ${esc(d.s)}</h3></div>` +
     d.items.map((x,j) => {
       const k = d.id+"_"+j, on = !!state.checks[k], o = openR.has(k);
@@ -762,7 +839,11 @@ function renderDays(){
               ${lc ? `<span class="rk-badge">🔗 ${lc}</span>` : ""}
             </div>` : ""}
           </div>
-          <button type="button" class="ex" data-a="tog-r" data-k="${k}">${o?"▴":"▾"}</button>
+          <div class="mini-btns">
+            <button type="button" class="ex" data-a="mv-rk" data-di="${di}" data-ii="${j}" data-dir="-1" ${j===0?"disabled":""} title="Subir">↑</button>
+            <button type="button" class="ex" data-a="mv-rk" data-di="${di}" data-ii="${j}" data-dir="1" ${j===d.items.length-1?"disabled":""} title="Descer">↓</button>
+            <button type="button" class="ex" data-a="tog-r" data-k="${k}">${o?"▴":"▾"}</button>
+          </div>
         </div>
         ${o ? `<div class="rk-det">
           <div class="map-bar">
@@ -784,15 +865,9 @@ function renderDays(){
           <label>Editar guia, onde pegar trem, onde descer<textarea rows="3" data-rkf="info" data-k="${k}" placeholder="Ex.: Como sair do aeroporto, qual metrô pegar...">${esc(meta.info||"")}</textarea></label>
           <label>Links (Maps, ingressos, PDF no Drive)</label>
           ${renderLinksSection("r", k, meta.links, "")}
-          <div class="rk-tools">
-            <div class="rk-order">
-              <button type="button" class="btn-sm" data-a="mv-rk" data-di="${di}" data-ii="${j}" data-dir="-1" ${j===0?"disabled":""}>↑ Subir</button>
-              <button type="button" class="btn-sm" data-a="mv-rk" data-di="${di}" data-ii="${j}" data-dir="1" ${j===d.items.length-1?"disabled":""}>↓ Descer</button>
-            </div>
-            <div style="display:flex;gap:5px">
-              <button type="button" class="btn-sm" data-a="edit-rk" data-di="${di}" data-ii="${j}">✏️ Editar</button>
-              <button type="button" class="btn-sm btn-del" data-a="del-rk" data-di="${di}" data-ii="${j}">🗑</button>
-            </div>
+          <div class="row-actions">
+            <button type="button" class="btn-sm" data-a="edit-rk" data-di="${di}" data-ii="${j}">✏️ Editar texto</button>
+            <button type="button" class="btn-sm btn-del" data-a="del-rk" data-di="${di}" data-ii="${j}">🗑 Remover</button>
           </div>
         </div>` : ""}
       </div>`;
@@ -860,19 +935,27 @@ document.addEventListener("click", e => {
   else if(a==="flt"){ flt = b.dataset.v; render(); }
   else if(a==="tog-t" && tid){ openT.has(tid) ? openT.delete(tid) : openT.add(tid); render(); }
   else if(a==="tog-r"){ const k = b.dataset.k; openR.has(k) ? openR.delete(k) : openR.add(k); render(); }
+  else if(a==="open-json"){ $("#jsonInput").value = ""; $("#jsonModal").classList.add("open"); }
   else if(a==="reset-rk"){
-    if(confirm("Atualizar a lista do roteiro para a versão separada (deslocamento, check-in e passeios em linhas distintas)? Suas tarefas, hotéis e custos não serão apagados.")){
-      state.days = SEED_DAYS;
-      saveState({ days: state.days });
-      render();
+    if(confirm("Carregar o roteiro definitivo revisado (Audiência Papal na quarta, Siena, pores do sol, 7 corridas e 1 linha = 1 passo)? Suas tarefas, hotéis e custos não serão apagados.")){
+      state.days = SEED_DAYS; saveState({ days: state.days }); render();
     }
   } else if(a==="mv-rk"){
     const di = +b.dataset.di, ii = +b.dataset.ii, dir = +b.dataset.dir;
     const items = state.days[di].items, ni = ii + dir;
     if(ni < 0 || ni >= items.length) return;
     [items[ii], items[ni]] = [items[ni], items[ii]];
-    saveState({ days: state.days });
-    render();
+    saveState({ days: state.days }); render();
+  } else if(a==="mv-task" && tid){
+    const dir = +b.dataset.dir;
+    const idx = state.tasksList.findIndex(x => x.id === tid);
+    if(idx === -1) return;
+    const cat = state.tasksList[idx].c || "Outras";
+    let target = idx + dir;
+    while(target >= 0 && target < state.tasksList.length && (state.tasksList[target].c || "Outras") !== cat) target += dir;
+    if(target < 0 || target >= state.tasksList.length) return;
+    [state.tasksList[idx], state.tasksList[target]] = [state.tasksList[target], state.tasksList[idx]];
+    saveState({ tasksList: state.tasksList }); render();
   } else if(a==="edit-rk"){
     const di = +b.dataset.di, ii = +b.dataset.ii;
     editingRk = { di, ii };
@@ -965,6 +1048,17 @@ document.addEventListener("change", e => {
 $("#btnCfg").addEventListener("click", () => { $("#cfgKey").value = localStorage.getItem("gemini_api_key") || ""; $("#cfgModal").classList.add("open"); });
 $("#cfgCancel").addEventListener("click", () => $("#cfgModal").classList.remove("open"));
 $("#cfgSave").addEventListener("click", () => { localStorage.setItem("gemini_api_key", $("#cfgKey").value.trim()); $("#cfgModal").classList.remove("open"); say("Chave salva neste celular ✔"); });
+
+$("#jsonCancel").addEventListener("click", () => $("#jsonModal").classList.remove("open"));
+$("#jsonSave").addEventListener("click", () => {
+  try{
+    const parsed = JSON.parse($("#jsonInput").value.trim());
+    if(!Array.isArray(parsed) || !parsed.length) return alert("O JSON precisa ser uma lista de dias [...].");
+    state.days = parsed;
+    $("#jsonModal").classList.remove("open");
+    saveState({ days: state.days }); render();
+  }catch(err){ alert("JSON inválido: " + err.message); }
+});
 
 $("#rkCancel").addEventListener("click", () => $("#rkModal").classList.remove("open"));
 $("#rkSave").addEventListener("click", () => {
